@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <title>VORTEX - Rule The Streets</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#FF9F1C',
+              dark: '#080808',
+              muted: '#767268',
+            },
+            fontFamily: {
+              sans: ['Roboto', 'sans-serif'],
+              condensed: ['Roboto Condensed', 'sans-serif'],
+            },
+            animation: {
+              fadeUp: 'fadeUp 0.4s ease forwards',
+              fadeInUpCookie: 'fadeInUpCookie 0.6s ease forwards',
+            },
+            keyframes: {
+              fadeUp: {
+                '0%': { transform: 'translateY(30px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              fadeInUpCookie: {
+                '0%': { transform: 'translateX(-50%) translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateX(-50%) translateY(0)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Essential Custom CSS for JS interaction -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+      /* Navbar Mobile Toggle states for JS */
+      .nav__links { transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out; }
+      @media (max-width: 768px) {
+        .nav__links { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        .nav__links.open { transform: translateY(95%); opacity: 1; pointer-events: auto; }
+      }
+      @media (min-width: 769px) {
+        .nav__links.open { transform: translateY(100%); }
+      }
+
+      /* Modal Auth Toggle states for JS */
+      .auth-modal { opacity: 0; pointer-events: none; transition: 0.3s ease; }
+      .auth-modal.show { opacity: 1; pointer-events: auto; }
+      .auth-form.hidden { display: none; }
+    </style>
+  </head>
+  <body class="bg-dark font-sans scroll-smooth text-white">
+
+    
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full h-auto md:h-20 z-[9999] backdrop-blur-md bg-black/40 flex flex-wrap md:flex-nowrap items-center justify-between py-4 px-8 md:px-[5%]">
+      <div class="flex items-center justify-between w-full md:w-auto">
+        <div class="font-semibold text-primary text-2xl leading-none font-condensed">
+          <a href="#">VORTEX</a>
+        </div>
+        <div class="text-white text-2xl cursor-pointer block md:hidden" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links absolute md:static bottom-[47px] md:bottom-auto left-0 w-full md:w-1/2 flex flex-col md:flex-row items-center justify-center md:justify-evenly gap-4 md:gap-12 py-8 md:py-0 bg-black md:bg-transparent -z-10 md:z-auto md:mr-[150px]" id="nav-links">
+        <li class="my-2 md:my-0"><a href="index.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">HOME</a></li>
+        <li class="my-2 md:my-0"><a href="service.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">SERVICE</a></li>
+        <li class="my-2 md:my-0"><a href="blog.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">BLOG</a></li>
+        <li class="my-2 md:my-0"><a href="support.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">SUPPORT US</a></li>
+        <li class="my-2 md:my-0"><a href="contact.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">CONTACT</a></li>
+        <a href="auth.html" class="bg-primary text-black px-6 py-2 rounded-full font-black">LOGIN</a>
+      </ul>
+    </nav>
+
+    <!-- HEADER SECTION -->
+    <header>
+      <div class="relative isolate overflow-hidden pt-36 pb-0 px-4 md:px-0 max-w-7xl mx-auto">
+        <!-- Background Text -->
+        <div class="absolute top-0 right-0 text-[10rem] md:text-[20rem] font-semibold font-condensed leading-[12rem] md:leading-[25rem] bg-gradient-to-t from-[#1a1a1a] to-white bg-clip-text text-transparent opacity-10 -z-10">BEAST</div>
+        <div class="absolute bottom-0 left-0 w-full h-1/4 bg-gradient-to-t from-dark to-transparent z-10"></div>
+
+        <h1 class="max-w-[475px] mb-4 text-3xl md:text-5xl font-bold font-condensed leading-tight md:leading-[3.75rem] text-white">RULE THE STREETS WITH A LETHAL MACHINE</h1>
+        <p class="max-w-full md:max-w-[300px] mb-4 text-base text-muted leading-relaxed">
+          Engineered for speed, precision, and endurance, this machine is built to dominate the roads.
+        </p>
+        <div class="mb-8">
+  <a href="bike-details.html" class="flex items-center gap-3 text-base text-primary">
+    <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+  </a>
+</div>
+        <div class="w-full md:w-[90%] md:translate-x-[100px] md:-translate-y-[180px]">
+          <img src="header-1.png" alt="header" class="block w-full h-auto" />
+        </div>
+      </div>
+    </header>
+
+    <!-- SHOP SECTION -->
+    <section class="relative isolate pt-20">
+      <div class="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-dark to-dark"></div>
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-4 px-4">
+        
+        <!-- Shop Card 1 -->
+        <div class="relative isolate p-6 w-full md:w-[33%] rounded-2xl bg-gradient-to-b from-dark to-white/10 overflow-hidden">
+          <div class="absolute top-1/2 left-0 -translate-y-1/2 text-[15rem] font-semibold font-condensed leading-[15rem] bg-gradient-to-t from-dark to-white bg-clip-text text-transparent opacity-10 -z-10">A</div>
+          <p class="mb-2 text-base text-primary">HELMET</p>
+          <h4 class="text-xl font-semibold font-condensed text-white">VELOS STRIKE-R</h4>
+          <img src="shop-1.png" alt="shop" class="max-w-[200px] mx-auto my-16 block w-full" />
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <a href="helmet-velos.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+            <span class="text-muted">Exclusive</span>
+          </div>
+        </div>
+
+        <!-- Shop Card 2 -->
+        <div class="relative isolate p-6 w-full md:w-[33%] rounded-2xl bg-gradient-to-b from-dark to-white/10 overflow-hidden">
+          <div class="absolute top-1/2 left-0 -translate-y-1/2 text-[15rem] font-semibold font-condensed leading-[15rem] bg-gradient-to-t from-dark to-white bg-clip-text text-transparent opacity-10 -z-10">B</div>
+          <p class="mb-2 text-base text-primary">HELMET</p>
+          <h4 class="text-xl font-semibold font-condensed text-white">BLAZE VISION-X</h4>
+          <img src="shop-2.png" alt="shop" class="max-w-[200px] mx-auto my-16 block w-full" />
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <a href="helmet-blaze.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+            <span class="text-muted">Exclusive</span>
+          </div>
+        </div>
+
+        <!-- Shop Card 3 -->
+        <div class="relative isolate p-6 w-full md:w-[33%] rounded-2xl bg-gradient-to-b from-dark to-white/10 overflow-hidden">
+          <div class="absolute top-1/2 left-0 -translate-y-1/2 text-[15rem] font-semibold font-condensed leading-[15rem] bg-gradient-to-t from-dark to-white bg-clip-text text-transparent opacity-10 -z-10">O</div>
+          <p class="mb-2 text-base text-primary">HELMET</p>
+          <h4 class="text-xl font-semibold font-condensed text-white">PHANTOM GT-X</h4>
+          <img src="shop-3.png" alt="shop" class="max-w-[200px] mx-auto my-16 block w-full" />
+          <div class="flex items-center justify-between gap-4 flex-wrap">
+            <a href="helmet-phantom.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+            <span class="text-muted">Exclusive</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="overflow-hidden py-24 md:py-36 px-4" id="about">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
+        <div class="relative isolate w-full md:w-1/2">
+          <div class="absolute top-0 right-0 text-[8rem] md:text-[15rem] font-semibold font-condensed whitespace-nowrap leading-[8rem] md:leading-[15rem] bg-gradient-to-b from-[#1a1a1a] to-white bg-clip-text text-transparent opacity-10 -z-10">ABOUT US</div>
+          <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-transparent to-transparent z-10"></div>
+          <img src="about.png" alt="about" class="max-w-full md:max-w-[525px] mx-auto block" />
+        </div>
+        <div class="flex flex-col w-full md:w-1/2 mt-10 md:mt-20">
+          <h2 class="text-2xl md:text-3xl font-semibold leading-tight text-white mb-4">
+            Experience the Ultimate Fusion of Power and Precision with VORTEX
+          </h2>
+          <p class="text-base text-muted leading-relaxed mb-4">
+            VORTEX isn't just a motorbike; it's an embodiment of speed, innovation, and superior engineering.
+          </p>
+          <p class="text-base text-muted leading-relaxed mb-8">
+            Experience the Perfect Blend of Style, Speed & Performance with VORTEX. Welcome to a new era of biking. Our bikes are not just machines – they are crafted expressions of power, passion, and precision. Whether you're blazing down highways or cruising city roads, VORTEX delivers the ultimate ride with futuristic design, cutting-edge features, and raw performance.<br><br>
+            Join thousands of passionate riders who trust us for thrill, comfort, and innovation.
+          </p>
+          <div class="flex flex-wrap justify-between items-center gap-4 w-full">
+            <div class="flex-1 basis-[40%] md:basis-auto text-center">
+              <h4 class="mb-2 text-2xl font-semibold font-condensed text-primary">🏍️ 500+</h4>
+              <p class="text-base font-condensed text-muted">Custom Bikes</p>
+            </div>
+            <div class="flex-1 basis-[40%] md:basis-auto text-center">
+              <h4 class="mb-2 text-2xl font-semibold font-condensed text-primary">⚙️ 800+</h4>
+              <p class="text-base font-condensed text-muted">Service Centers</p>
+            </div>
+            <div class="flex-1 basis-[40%] md:basis-auto text-center">
+              <h4 class="mb-2 text-2xl font-semibold font-condensed text-primary">🌐 70</h4>
+              <p class="text-base font-condensed text-muted">Cities</p>
+            </div>
+            <div class="flex-1 basis-[40%] md:basis-auto text-center">
+              <h4 class="mb-2 text-2xl font-semibold font-condensed text-primary">💰 5M+</h4>
+              <p class="text-base font-condensed text-muted">Happy Customers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHOOSE SECTION -->
+    <section class="py-24 md:py-36 px-4 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto md:-mt-5">
+        <div class="mb-16 grid gap-4 place-items-center">
+          <h2 class="text-2xl md:text-3xl font-semibold text-white text-center">PICK UP YOUR FAVORITE MOTORCYCLE</h2>
+          <p class="text-base font-medium text-primary text-center">SUFFERED ALTERNATION</p>
+        </div>
+        
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            
+            <!-- Slide 1 -->
+            <div class="swiper-slide w-full max-w-max object-contain">
+              <div class="flex flex-col md:flex-row rounded-2xl border-2 border-white/10 overflow-hidden items-center">
+                <div class="relative isolate min-w-full md:min-w-[175px] h-full md:min-h-[300px] p-6 bg-primary text-center md:text-left flex flex-col justify-center">
+                  <p class="mb-4 text-2xl font-extrabold font-condensed text-dark">STRYKER</p>
+                  <a href="stryker-r6.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+
+<h4 class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[8rem] font-extrabold font-condensed text-dark opacity-50 z-10 pointer-events-none">R6</h4>
+                </div>
+                <img src="choose-1.jpeg" alt="choose" class="w-full md:w-[500px] h-auto md:h-[300px] object-cover block" />
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="swiper-slide w-full max-w-max object-contain">
+              <div class="flex flex-col md:flex-row rounded-2xl border-2 border-white/10 overflow-hidden items-center">
+                <div class="relative isolate min-w-full md:min-w-[175px] h-full md:min-h-[300px] p-6 bg-primary text-center md:text-left flex flex-col justify-center">
+                  <p class="mb-4 text-2xl font-extrabold font-condensed text-dark">VOYAGER</p>
+                  <a href="voyager-x5.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+
+<h4 class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[8rem] font-extrabold font-condensed text-dark opacity-50 z-10 pointer-events-none">X5</h4>
+                </div>
+                <img src="choose-2.jpeg" alt="choose" class="w-full md:w-[500px] h-auto md:h-[300px] object-cover block" />
+              </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="swiper-slide w-full max-w-max object-contain">
+              <div class="flex flex-col md:flex-row rounded-2xl border-2 border-white/10 overflow-hidden items-center">
+                <div class="relative isolate min-w-full md:min-w-[175px] h-full md:min-h-[300px] p-6 bg-primary text-center md:text-left flex flex-col justify-center">
+                  <p class="mb-4 text-2xl font-extrabold font-condensed text-dark">ROGUE</p>
+                  <a href="rogue-s3.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+
+<h4 class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[8rem] font-extrabold font-condensed text-dark opacity-50 z-10 pointer-events-none">S3</h4>
+                </div>
+                <img src="choose-3.jpeg" alt="choose" class="w-full md:w-[500px] h-auto md:h-[300px] object-cover block" />
+              </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="swiper-slide w-full max-w-max object-contain">
+              <div class="flex flex-col md:flex-row rounded-2xl border-2 border-white/10 overflow-hidden items-center">
+                <div class="relative isolate min-w-full md:min-w-[175px] h-full md:min-h-[300px] p-6 bg-primary text-center md:text-left flex flex-col justify-center">
+                  <p class="mb-4 text-2xl font-extrabold font-condensed text-dark">TRAILBLAZER</p>
+                  <a href="trailblazer-v7.html" class="protected-link flex items-center gap-3 text-base text-primary">
+  <span class="text-white"><i class="ri-arrow-right-long-line"></i></span> Learn More
+</a>
+
+<h4 class="absolute bottom-8 left-1/2 -translate-x-1/2 text-[8rem] font-extrabold font-condensed text-dark opacity-50 z-10 pointer-events-none">V7</h4>
+                </div>
+                <img src="choose-4.jpeg" alt="choose" class="w-full md:w-[500px] h-auto md:h-[300px] object-cover block" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER SECTION -->
+    <section class="p-1 px-4">
+      <div class="relative isolate overflow-hidden pt-1 max-w-7xl mx-auto min-h-[400px] flex items-center justify-center">
+        <!-- Background Side Texts -->
+        <div class="absolute top-1/2 left-0 -translate-x-[20%] -translate-y-1/2 -rotate-90 text-[10rem] md:text-[15rem] font-semibold font-condensed whitespace-nowrap leading-[15rem] bg-gradient-to-b from-[#1a1a1a] to-white bg-clip-text text-transparent opacity-10 -z-10 hidden md:block">DOMI</div>
+        <div class="absolute top-1/2 right-0 translate-x-[20%] -translate-y-1/2 rotate-90 text-[10rem] md:text-[15rem] font-semibold font-condensed whitespace-nowrap leading-[15rem] bg-gradient-to-b from-[#1a1a1a] to-white bg-clip-text text-transparent opacity-10 -z-10 hidden md:block">NATOR</div>
+        
+        <!-- Floating Features (Hidden on mobile as per original CSS) -->
+        <p class="absolute top-[15%] left-[20%] -translate-x-1/2 -translate-y-1/2 text-base font-medium text-primary z-10 hidden md:block">SUSPENSION</p>
+        <p class="absolute top-[50%] left-[15%] -translate-x-1/2 -translate-y-1/2 text-base font-medium text-primary z-10 hidden md:block">BRAKES</p>
+        <p class="absolute bottom-[15%] left-[20%] -translate-x-1/2 -translate-y-1/2 text-base font-medium text-primary z-10 hidden md:block">TRANSMISSION</p>
+        
+        <p class="absolute top-[15%] right-[20%] translate-x-1/2 -translate-y-1/2 text-base font-medium text-primary z-10 hidden md:block">FUEL INJECTION</p>
+        <p class="absolute top-[50%] right-[15%] translate-x-1/2 -translate-y-1/2 text-base font-medium text-primary z-10 hidden md:block">TRACTION</p>
+        <p class="absolute bottom-[15%] right-[20%] translate-x-1/2 -translate-y-1/2 text-base font-medium text-primary z-10 hidden md:block">RELAIBILITY</p>
+        
+        <img src="banner.png" alt="banner" class="max-w-full md:max-w-[350px] mx-auto block mt-8 md:mt-0" />
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-24 px-4">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 md:gap-16 lg:gap-28 md:-mt-10 mb-12">
+        <div class="flex-1">
+          <h4 class="mb-8 text-xl font-semibold font-condensed text-white">ABOUT</h4>
+          <p class="text-base text-muted leading-relaxed max-w-full md:max-w-[500px]">
+            Experience the unstoppable power of cutting-edge design and high-performance engineering. Ride with confidence and unleash the thrill of adventure like never before!
+          </p>
+        </div>
+        <div class="flex-1">
+          <h4 class="mb-8 text-xl font-semibold font-condensed text-white">SERVICES</h4>
+          <ul class="grid gap-4">
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Engine Clearing</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Full Services</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Test Ride Booking</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Financing Options</a></li>
+          </ul>
+        </div>
+        <div class="flex-1">
+          <h4 class="mb-8 text-xl font-semibold font-condensed text-white">OFFICE</h4>
+          <ul class="grid gap-4">
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Dealer Locator</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="flex-1">
+          <h4 class="mb-8 text-xl font-semibold font-condensed text-white">MODEL</h4>
+          <ul class="grid gap-4">
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">VORTEX X1</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">VORTEX Rogue</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">VORTEX Nitron</a></li>
+            <li><a href="#" class="text-base text-muted hover:text-white transition-colors">VORTEX Cruzer</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Footer Bottom Bar -->
+      <div class="max-w-7xl mx-auto py-4 flex flex-col-reverse md:flex-row items-center justify-between gap-4 border-t border-muted">
+        <p class="text-base text-muted text-center">Copyright © 2025 Web Design Mastery. All rights reserved.</p>
+        <ul class="flex items-center justify-center gap-4">
+          <li><a href="#" class="text-xl text-muted hover:text-white transition-colors"><i class="ri-facebook-fill"></i></a></li>
+          <li><a href="#" class="text-xl text-muted hover:text-white transition-colors"><i class="ri-twitter-fill"></i></a></li>
+          <li><a href="#" class="text-xl text-muted hover:text-white transition-colors"><i class="ri-instagram-line"></i></a></li>
+          <li><a href="#" class="text-xl text-muted hover:text-white transition-colors"><i class="ri-linkedin-fill"></i></a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- COOKIE POPUP -->
+    <div class="fixed left-1/2 bottom-[30px] flex items-center justify-between gap-6 max-w-[500px] w-[90%] p-4 md:px-8 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.3)] z-[9999] animate-fadeInUpCookie" id="cookie-popup">
+      <p class="m-0 leading-relaxed text-sm text-white">
+        We use cookies to personalize your experience. Read our <a href="#" class="text-primary underline">Privacy Policy</a>.
+      </p>
+      <button class="bg-transparent text-white border border-primary px-5 py-1.5 rounded-full text-sm cursor-pointer transition-all duration-300 hover:bg-primary hover:text-black whitespace-nowrap" id="accept-cookie">Got it</button>
+    </div>
+
+    
+
+    <!-- Scripts -->
+
+   // 1. Initial Popup Elements
+const initialPopup = document.getElementById('initial-auth-popup');
+const closePopupBtn = document.getElementById('close-initial-popup');
+const guestBtn = document.getElementById('continue-guest');
+
+// Function to hide popup and clear the path
+const hideInitialPopup = () => {
+    if (initialPopup) {
+        // Pehle pointer events band karo taaki piche click hone lage
+        initialPopup.style.pointerEvents = 'none'; 
+        initialPopup.style.opacity = '0';
+        
+        // 500ms baad poora element hi hata do raste se
+        setTimeout(() => {
+            initialPopup.style.display = 'none';
+            // initialPopup.remove(); // Aap chaho toh remove() bhi use kar sakte ho total safayi ke liye
+        }, 500);
+    }
+};
+
+// Jab cut button (X) click ho
+if(closePopupBtn) {
+    closePopupBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        hideInitialPopup();
+    });
+}
+
+// Jab "Continue as Guest" click ho
+if(guestBtn) {
+    guestBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        hideInitialPopup();
+    });
+}
+
+// Login check: Agar pehle se login hai toh turant hata do
+window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('isLoggedIn') === 'true') {
+        if (initialPopup) {
+            initialPopup.style.display = 'none';
+            initialPopup.style.pointerEvents = 'none';
+        }
+    }
+});
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Make sure your script file stays connected perfectly -->
+    <script src="script.js"></script> 
+  </body>
+</html>

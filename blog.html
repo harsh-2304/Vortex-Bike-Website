@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VORTEX Blog - Stories from the Road</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#FF9F1C', dark: '#080808', card: '#121212' },
+          fontFamily: { condensed: ['Roboto Condensed', 'sans-serif'] },
+          animation: { 
+            fadeUp: 'fadeUp 0.6s ease forwards',
+            popIn: 'popIn 0.4s cubic-bezier(0.26, 0.53, 0.74, 1.48)'
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { transform: 'translateY(40px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            popIn: {
+              '0%': { transform: 'scale(0.8)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap");
+    body { background-color: #080808; font-family: 'Roboto Condensed', sans-serif; color: white; overflow-x: hidden; }
+    .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); }
+  </style>
+</head>
+<body>
+
+  <div id="subscribe-popup" class="fixed inset-0 z-[10005] hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4">
+    <div class="glass max-w-[400px] w-full p-10 rounded-[3rem] text-center border-primary/20 animate-popIn">
+        <div class="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6 text-primary text-4xl">
+            <i class="ri-fire-fill"></i>
+        </div>
+        <h2 class="text-3xl font-black uppercase italic mb-2">Welcome to the <span class="text-primary">Crew</span></h2>
+        <p class="text-gray-400 text-sm mb-8 tracking-widest uppercase italic">Bhai, check your inbox. Fuel is on the way!</p>
+        <button onclick="closePopup()" class="w-full bg-primary text-black font-black py-4 rounded-2xl uppercase tracking-widest hover:bg-white transition-all">Keep Riding</button>
+    </div>
+  </div>
+
+  <nav class="fixed top-0 w-full z-[9999] backdrop-blur-xl bg-black/60 py-3 px-[5%] border-b border-white/5">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+      <div class="text-primary text-2xl font-black italic tracking-tighter mr-10">
+        <a href="index.html">VORTEX</a>
+      </div>
+      <ul class="hidden md:flex items-center gap-x-10 font-bold text-xs tracking-[0.2em] uppercase">
+        <li><a href="index.html" class="text-white hover:text-primary transition-all">Home</a></li>
+        <li><a href="service.html" class="text-white hover:text-primary transition-all">Service</a></li>
+        <li><a href="blog.html" class="text-primary underline decoration-2 underline-offset-8">Blog</a></li>
+        <li><a href="support.html" class="text-white hover:text-primary transition-all">Support Us</a></li>
+        <li><a href="contact.html" class="text-white hover:text-primary transition-all">Contact</a></li>
+        <a href="auth.html" class="bg-primary text-black px-6 py-2 rounded-full font-black">LOGIN</a>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="relative min-h-[70vh] flex items-center justify-center overflow-hidden border-b border-white/5">
+    <div class="absolute inset-0 bg-[url('blog-hero.jpg')] bg-cover bg-center grayscale opacity-30"></div>
+    <div class="relative z-10 text-center px-4 pt-20 animate-fadeUp">
+      <h4 class="text-primary font-bold tracking-[0.4em] uppercase text-sm mb-4">VORTEX Journal</h4>
+      <h1 class="text-6xl md:text-[9rem] font-black italic uppercase leading-none tracking-tighter">THE RIDER'S <br> <span class="text-white opacity-80">VOICE</span></h1>
+    </div>
+  </header>
+
+  <section class="max-w-[1300px] mx-auto px-[5%] py-12 relative z-20">
+    <div class="glass p-6 md:p-10 rounded-[3rem] group cursor-pointer overflow-hidden shadow-2xl">
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+            <div class="lg:w-1/2 overflow-hidden rounded-[2rem] border border-white/5">
+                <img src="blog-3.jpeg" alt="Himalayan Ride" class="w-full h-[300px] md:h-[450px] object-cover transition-transform duration-700 group-hover:scale-105">
+            </div>
+            <div class="lg:w-1/2 text-left">
+                <span class="bg-primary text-black px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest mb-6 inline-block">Editor's Pick</span>
+                <h2 class="text-4xl md:text-5xl font-black uppercase italic mb-6 leading-tight group-hover:text-primary transition-colors">Mastering the Himalayas: A Rider's Ultimate Guide</h2>
+                <p class="text-gray-400 text-lg mb-8 italic">"Duniya ke sabse unche raston par bike chalana koi khel nahi." Guide for high-altitude adventure.</p>
+                <div class="flex items-center gap-4 border-t border-white/10 pt-8">
+                    <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center font-black text-black text-xl shadow-lg">HG</div>
+                    <div>
+                        <p class="text-sm font-bold tracking-widest uppercase">Harsh Gupta</p>
+                        <p class="text-xs text-gray-500 uppercase">12 Min Read • May 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+   <section class="max-w-[1300px] mx-auto py-24 px-[5%]">
+
+    <div class="flex items-center justify-between mb-16 border-b border-white/10 pb-6">
+
+        <h2 class="text-4xl font-black uppercase italic tracking-tighter">Latest <span class="text-primary">Articles</span></h2>
+
+        <div class="flex gap-4">
+
+            <button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all"><i class="ri-arrow-left-s-line"></i></button>
+
+            <button class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary hover:text-black transition-all"><i class="ri-arrow-right-s-line"></i></button>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <div class="group cursor-pointer">
+
+        <div class="relative overflow-hidden rounded-3xl mb-6 h-[300px] border border-white/5">
+
+          <img src="blog-1.jpg" alt="Maintenance" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale hover:grayscale-0">
+
+          <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-white/10">Maintenance</div>
+
+        </div>
+
+        <p class="text-primary text-xs font-black mb-2 uppercase tracking-widest">08 May 2026</p>
+
+        <h3 class="text-2xl font-black uppercase italic mb-4 group-hover:text-primary transition-colors">Monsoon Survival Kit</h3>
+
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Barish ke mausam mein bike ki grip aur engine ka dhyan kaise rakhein? Full guide inside.</p>
+
+        <a href="#" class="text-xs font-black uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all">Read Story</a>
+
+      </div>
+
+
+
+      <div class="group cursor-pointer">
+
+        <div class="relative overflow-hidden rounded-3xl mb-6 h-[300px] border border-white/5">
+
+          <img src="blog-2.jpeg" alt="Tech" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale hover:grayscale-0">
+
+          <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-white/10">New Tech</div>
+
+        </div>
+
+        <p class="text-primary text-xs font-black mb-2 uppercase tracking-widest">02 May 2026</p>
+
+        <h3 class="text-2xl font-black uppercase italic mb-4 group-hover:text-primary transition-colors">EV Beast: Vortex X-Gen</h3>
+
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Humaari pehli high-performance electric machine. Torque jo aapko chair se utha dega.</p>
+
+        <a href="#" class="text-xs font-black uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all">Read Story</a>
+
+      </div>
+
+
+
+      <div class="group cursor-pointer">
+
+        <div class="relative overflow-hidden rounded-3xl mb-6 h-[300px] border border-white/5">
+
+          <img src="https://4kwallpapers.com/images/wallpapers/biker-dark-motorcycle-640x1136-1480.jpg" alt="Lifestyle" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 grayscale hover:grayscale-0">
+
+          <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest border border-white/10">Lifestyle</div>
+
+        </div>
+
+        <p class="text-primary text-xs font-black mb-2 uppercase tracking-widest">28 April 2026</p>
+
+        <h3 class="text-2xl font-black uppercase italic mb-4 group-hover:text-primary transition-colors">The Solitude of Solo Riding</h3>
+
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Kyun har rider ko saal mein ek baar akela safar karna chahiye? Explore the psychology.</p>
+
+        <a href="#" class="text-xs font-black uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all">Read Story</a>
+
+      </div>
+
+    </div>
+
+  </section>
+  <section class="max-w-[1300px] mx-auto px-[5%] pb-32">
+    <div class="glass p-12 md:p-24 rounded-[3.5rem] text-center relative overflow-hidden shadow-2xl">
+        <div class="absolute -top-20 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-[120px]"></div>
+        <h2 class="text-5xl md:text-7xl font-black uppercase italic mb-8">JOIN THE <span class="text-primary">CREW</span></h2>
+        <p class="text-gray-400 mb-12 max-w-xl mx-auto uppercase tracking-widest text-sm font-bold">50,000+ riders already subscribed. Get the fuel in your inbox.</p>
+        
+        <form id="subscribeForm" class="flex flex-col md:flex-row gap-4 max-w-2xl mx-auto">
+            <input type="email" id="subscriberEmail" required placeholder="YOUR EMAIL" class="flex-1 bg-black border border-white/10 px-8 py-5 rounded-full outline-none focus:border-primary transition-all font-bold text-white">
+            <button type="submit" class="bg-primary text-black px-12 py-5 rounded-full font-black uppercase tracking-widest hover:bg-white transition-all shadow-lg">Subscribe</button>
+        </form>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t border-white/5 bg-black text-center">
+    <div class="text-primary text-2xl font-black italic mb-6">VORTEX</div>
+    <p class="text-gray-600 text-[10px] uppercase tracking-[0.8em]">© 2026 VORTEX Bikes // Built for the bold</p>
+  </footer>
+
+  <script>
+    const subscribeForm = document.getElementById('subscribeForm');
+    const subscribePopup = document.getElementById('subscribe-popup');
+
+    subscribeForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('subscriberEmail').value;
+        
+        if(email) {
+            // Get existing subscribers or start new list
+            let subscribers = JSON.parse(localStorage.getItem('vortexSubscribers')) || [];
+            
+            // Add new email with current date
+            subscribers.push({
+                email: email,
+                date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+            });
+
+            // Save back to localStorage
+            localStorage.setItem('vortexSubscribers', JSON.stringify(subscribers));
+
+            // Show Popup
+            subscribePopup.classList.remove('hidden');
+            subscribePopup.classList.add('flex');
+            
+            // Clear input
+            subscribeForm.reset();
+        }
+    });
+
+    function closePopup() {
+        subscribePopup.classList.add('hidden');
+        subscribePopup.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>

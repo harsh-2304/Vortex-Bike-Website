@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VORTEX - Precision Service</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#FF9F1C', dark: '#080808', card: '#121212' },
+          fontFamily: { condensed: ['Roboto Condensed', 'sans-serif'] },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s infinite',
+          },
+          keyframes: {
+            float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap");
+    body { background-color: #080808; font-family: 'Roboto Condensed', sans-serif; color: white; overflow-x: hidden; }
+    .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .nav__links { transition: all 0.5s ease-in-out; }
+    @media (max-width: 768px) {
+      .nav__links { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+      .nav__links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    }
+    .text-outline { -webkit-text-stroke: 1px rgba(255, 159, 28, 0.2); color: transparent; }
+    .service-card:hover { border-color: #FF9F1C; box-shadow: 0 0 30px rgba(255, 159, 28, 0.1); }
+  </style>
+</head>
+<body>
+
+  <nav class="fixed top-0 w-full z-[9999] backdrop-blur-xl bg-black/40 py-3 px-[5%] border-b border-white/5">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+      <div class="text-primary text-2xl font-black italic tracking-tighter mr-10"><a href="index.html">VORTEX</a></div>
+      <div class="md:hidden text-white text-2xl cursor-pointer" id="menu-btn"><i class="ri-menu-line"></i></div>
+      <ul class="nav__links fixed md:static top-[60px] md:top-0 left-0 w-full md:w-auto bg-black md:bg-transparent flex flex-col md:flex-row items-center gap-y-6 md:gap-x-10 py-10 md:py-0 font-bold text-xs tracking-[0.2em] uppercase z-[9998]" id="nav-links">
+        <li><a href="index.html" class="text-white hover:text-primary transition-all">Home</a></li>
+        <li><a href="service.html" class="text-primary underline decoration-2 underline-offset-8">Service</a></li>
+        <li><a href="blog.html" class="text-white hover:text-primary transition-all">Blog</a></li>
+        <li><a href="support.html" class="text-white hover:text-primary transition-all">Support Us</a></li>
+        <li><a href="contact.html" class="text-white hover:text-primary transition-all">Contact</a></li>
+        <li class="md:ml-4"><a href="auth.html" class="bg-primary text-black px-8 py-2.5 rounded-full font-black hover:bg-white transition-all shadow-lg">LOGIN</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="relative flex items-center justify-center h-[70vh] text-center overflow-hidden">
+    <div class="absolute inset-0 bg-[url('service-hero.jpg')] bg-center bg-cover bg-no-repeat grayscale opacity-30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent"></div>
+    
+    <div class="relative z-10 px-4 mt-20">
+      <h1 class="text-6xl md:text-9xl font-black italic uppercase leading-none tracking-tighter animate-float">
+        PRECISION <br> <span class="text-primary">CARE</span>
+      </h1>
+      <p class="max-w-[600px] mx-auto mt-6 text-lg md:text-xl text-gray-400 uppercase tracking-[0.4em] font-light">Engineered to keep you ahead</p>
+    </div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 text-[15rem] font-black text-outline uppercase select-none pointer-events-none whitespace-nowrap opacity-10">SERVICE</div>
+  </header>
+
+  <section class="max-w-[1300px] mx-auto py-32 px-[5%]">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+        <h2 class="text-5xl md:text-7xl font-black uppercase italic leading-none">CORE <br><span class="text-primary">OFFERINGS</span></h2>
+        <p class="text-gray-500 max-w-sm text-right text-lg">Humaari expertise aapki machine ki performance ko next level tak le jane ke liye design ki gayi hai.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass p-6 rounded-[2.5rem] service-card transition-all duration-500 group">
+        <div class="overflow-hidden rounded-2xl mb-6 h-[200px]">
+          <img src="service-maintenance.jpeg" alt="Maintenance" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <h3 class="text-2xl font-bold uppercase italic mb-3">Regular Maintenance</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Full diagnostic checks and tune-ups to ensure your beast never fails on the road.</p>
+        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all"><i class="ri-arrow-right-up-line"></i></div>
+      </div>
+
+      <div class="glass p-6 rounded-[2.5rem] service-card transition-all duration-500 group">
+        <div class="overflow-hidden rounded-2xl mb-6 h-[200px]">
+          <img src="service-custom.jpeg" alt="Custom" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <h3 class="text-2xl font-bold uppercase italic mb-3">Custom Mods</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">Personalize every inch. From custom paint to tailor-made body parts.</p>
+        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all"><i class="ri-arrow-right-up-line"></i></div>
+      </div>
+
+      <div class="glass p-6 rounded-[2.5rem] service-card transition-all duration-500 group">
+        <div class="overflow-hidden rounded-2xl mb-6 h-[200px]">
+          <img src="service-tuning.jpeg" alt="Tuning" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <h3 class="text-2xl font-bold uppercase italic mb-3">Performance Tuning</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">ECU remapping, exhaust upgrades, and high-flow air filters for maximum thrill.</p>
+        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all"><i class="ri-arrow-right-up-line"></i></div>
+      </div>
+
+      <div class="glass p-6 rounded-[2.5rem] service-card transition-all duration-500 group">
+        <div class="overflow-hidden rounded-2xl mb-6 h-[200px]">
+          <img src="service-parts.jpeg" alt="Parts" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+        </div>
+        <h3 class="text-2xl font-bold uppercase italic mb-3">Genuine Spares</h3>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">We only use factory-certified parts to keep your warranty and safety intact.</p>
+        <div class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-all"><i class="ri-arrow-right-up-line"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1300px] mx-auto pb-32 px-[5%]">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="glass p-10 rounded-[3rem] text-center flex flex-col items-center hover:bg-primary/5 transition-all">
+        <div class="w-20 h-20 mb-6 bg-primary/10 rounded-full flex items-center justify-center text-primary text-4xl"><i class="ri-verified-badge-fill"></i></div>
+        <h4 class="text-2xl font-bold uppercase italic mb-4">Certified Experts</h4>
+        <p class="text-gray-500">Hamare mechanics sirf kaam nahi karte, bikes se pyar karte hain.</p>
+      </div>
+      <div class="glass p-10 rounded-[3rem] text-center flex flex-col items-center hover:bg-primary/5 transition-all">
+        <div class="w-20 h-20 mb-6 bg-primary/10 rounded-full flex items-center justify-center text-primary text-4xl"><i class="ri-settings-flash-fill"></i></div>
+        <h4 class="text-2xl font-bold uppercase italic mb-4">Original Parts</h4>
+        <p class="text-gray-500">100% Genuine components for long-lasting reliability.</p>
+      </div>
+      <div class="glass p-10 rounded-[3rem] text-center flex flex-col items-center hover:bg-primary/5 transition-all">
+        <div class="w-20 h-20 mb-6 bg-primary/10 rounded-full flex items-center justify-center text-primary text-4xl"><i class="ri-timer-flash-fill"></i></div>
+        <h4 class="text-2xl font-bold uppercase italic mb-4">Quick Turnaround</h4>
+        <p class="text-gray-500">Kam se kam time mein bike wapas, taaki ride na ruke.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-[5%] pb-32">
+    <div class="max-w-[1300px] mx-auto glass rounded-[4rem] p-10 md:p-24 flex flex-col lg:flex-row items-center gap-16 relative overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+      
+      <div class="flex-1 space-y-8 text-center lg:text-left z-10">
+        <h2 class="text-5xl md:text-8xl font-black uppercase italic leading-none">Ready for <br><span class="text-primary underline decoration-4 underline-offset-8">Takeoff?</span></h2>
+        <p class="text-gray-400 text-lg max-w-lg">Don't settle for average. Give your machine the premium treatment it deserves. Professional diagnostics, performance tuning, and much more.</p>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
+            <a href="book-service.html" class="bg-primary text-black px-12 py-5 rounded-full font-black uppercase tracking-widest hover:bg-white transition-all shadow-[0_15px_50px_rgba(255,159,28,0.3)]">Book Pit-Stop</a>
+            <div class="flex items-center gap-4">
+                <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-400">Available Slots Today</span>
+            </div>
+        </div>
+      </div>
+
+      <div class="flex-1 relative animate-float">
+        <img src="bike-cta.png" alt="Bike" class="w-full h-auto drop-shadow-[0_0_100px_rgba(255,159,28,0.2)] scale-110">
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-12 border-t border-white/5 bg-black text-center">
+    <div class="text-primary text-2xl font-black italic mb-6">VORTEX</div>
+    <p class="text-gray-600 text-xs uppercase tracking-[0.5em]">© 2026 VORTEX Bikes // Excellence in every bolt</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

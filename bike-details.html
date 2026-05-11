@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VORTEX BEAST 302 - Details</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF9F1C',
+            dark: '#111111',
+            muted: '#cccccc',
+            darker: '#0a0a0a'
+          },
+          fontFamily: {
+            condensed: ['Roboto Condensed', 'sans-serif'],
+          },
+          animation: {
+            fadeUp: 'fadeUp 0.6s ease forwards',
+            fadeIn: 'fadeIn 1s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { transform: 'translateY(40px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+
+    .nav__links { transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out; }
+    @media (max-width: 768px) {
+      .nav__links { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+      .nav__links.open { transform: translateY(95%); opacity: 1; pointer-events: auto; }
+    }
+    @media (min-width: 769px) {
+      .nav__links.open { transform: translateY(100%); }
+    }
+
+    .auth-modal { opacity: 0; pointer-events: none; transition: 0.3s ease; }
+    .auth-modal.show { opacity: 1; pointer-events: auto; }
+    .auth-form.hidden { display: none; }
+  </style>
+</head>
+<body class="m-0 bg-dark font-condensed text-white scroll-smooth">
+
+  <nav class="fixed top-0 w-full h-auto md:h-[50px] z-[9999] backdrop-blur-md bg-black/60 flex flex-wrap md:flex-nowrap items-center justify-between py-4 md:py-4 px-8 md:px-[5%] border-b border-white/10">
+    <div class="flex items-center justify-between w-full md:w-auto">
+      <div class="font-semibold text-[#f08800] text-2xl leading-none">
+        <a href="index.html">VORTEX</a>
+      </div>
+      <div class="text-white text-2xl cursor-pointer block md:hidden -mt-2" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+    <ul class="nav__links absolute md:static bottom-[32px] md:bottom-auto left-0 w-full md:w-1/2 flex flex-col md:flex-row items-center justify-center md:justify-evenly gap-4 md:gap-1 py-8 md:py-0 bg-black md:bg-transparent -z-10 md:z-auto md:mr-[200px]" id="nav-links">
+      <li class="my-2 md:my-0"><a href="index.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">HOME</a></li>
+      <li class="my-2 md:my-0"><a href="service.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">SERVICE</a></li>
+      <li class="my-2 md:my-0"><a href="blog.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">BLOG</a></li>
+      <li class="my-2 md:my-0"><a href="support.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">SUPPORT US</a></li>
+      <li class="my-2 md:my-0"><a href="contact.html" class="text-base text-white hover:text-[#ff9306] whitespace-nowrap transition-colors duration-300">CONTACT</a></li>
+      <a href="auth.html" class="bg-primary text-black px-6 py-2 rounded-full font-black">LOGIN</a>    
+    </ul>
+  </nav>
+
+  <header class="relative flex items-center justify-center min-h-[85vh] bg-darker overflow-hidden pt-20">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[12rem] md:text-[25rem] font-bold text-white/5 whitespace-nowrap z-0 pointer-events-none">BEAST 302</div>
+    
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-4 flex flex-col items-center text-center">
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-2 animate-fadeUp">THE ULTIMATE <span class="text-primary">V-TWIN</span> BOBBER</h1>
+      <p class="text-muted text-lg md:text-xl max-w-2xl mb-8 animate-fadeUp" style="animation-delay: 0.2s;">Low stance, aggressive styling, and raw power. The Beast 302 is engineered to dominate every street it rolls on.</p>
+      
+      <img src="header-1.png" alt="Beast 302 Full View" class="w-full max-w-[800px] object-contain drop-shadow-[0_20px_50px_rgba(255,159,28,0.2)] animate-fadeIn" style="animation-delay: 0.4s;">
+      
+      <p class="text-3xl md:text-4xl font-bold text-primary mb-4 animate-fadeUp" style="animation-delay: 0.15s;">$5,499.00</p>
+
+      <div class="flex gap-4 mt-8 animate-fadeUp" style="animation-delay: 0.6s;">
+        
+        <a href="test-ride.html" class="bg-primary text-black px-6 py-2 rounded-full font-bold">Book Test Ride</a>
+        <a href="#specs" class="border border-white/30 text-white px-8 py-3 rounded-full font-bold hover:bg-white/10 transition-colors">View Specs</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="bg-primary text-black py-8">
+    <div class="max-w-[1200px] mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-black/20">
+      <div>
+        <h3 class="text-3xl font-black">298cc</h3>
+        <p class="font-semibold text-sm">V-TWIN ENGINE</p>
+      </div>
+      <div>
+        <h3 class="text-3xl font-black">29.5 HP</h3>
+        <p class="font-semibold text-sm">MAX POWER</p>
+      </div>
+      <div>
+        <h3 class="text-3xl font-black">26.5 Nm</h3>
+        <p class="font-semibold text-sm">MAX TORQUE</p>
+      </div>
+      <div>
+        <h3 class="text-3xl font-black">167 kg</h3>
+        <p class="font-semibold text-sm">KERB WEIGHT</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1200px] mx-auto py-24 px-4 flex flex-col gap-24">
+    
+    <div class="flex flex-col md:flex-row items-center gap-12">
+      <div class="flex-1 md:pr-12">
+        <h4 class="text-primary font-bold tracking-widest text-sm mb-2 uppercase">Heart of the Beast</h4>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Liquid-Cooled V-Twin Muscle</h2>
+        <p class="text-muted text-lg leading-relaxed">Powered by a refined 298cc liquid-cooled V-Twin engine, the Beast delivers a smooth yet aggressive power delivery. Paired with a precise 6-speed gearbox, it ensures you have the torque exactly when you need it, accompanied by a deep, rumbling exhaust note.</p>
+      </div>
+      <div class="flex-1 w-full">
+        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" alt="V-Twin Engine" class="w-full h-[350px] object-cover rounded-2xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-[#1a1a1a]">
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+      <div class="flex-1 md:pl-12">
+        <h4 class="text-primary font-bold tracking-widest text-sm mb-2 uppercase">Smooth Delivery</h4>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Premium Belt Drive System</h2>
+        <p class="text-muted text-lg leading-relaxed">Unlike traditional chain drives, the Beast features a high-tensile belt drive. This not only significantly reduces maintenance but also provides an incredibly smooth, silent power transfer to the rear wheel, enhancing the premium cruiser experience.</p>
+      </div>
+      <div class="flex-1 w-full">
+        <img src="https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=800&q=80" alt="Belt Drive System" class="w-full h-[350px] object-cover rounded-2xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-[#1a1a1a]">
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row items-center gap-12">
+      <div class="flex-1 md:pr-12">
+        <h4 class="text-primary font-bold tracking-widest text-sm mb-2 uppercase">Modern Tech</h4>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Digital LCD Dashboard</h2>
+        <p class="text-muted text-lg leading-relaxed">Stay informed without losing the classic bobber aesthetic. The minimalist circular digital cluster provides all essential ride data including gear indicator, fuel gauge, tachometer, and trip meters at a quick glance.</p>
+      </div>
+      <div class="flex-1 w-full">
+        <img src="https://images.unsplash.com/photo-1595841696677-6489ff3f8cd1?auto=format&fit=crop&w=800&q=80" alt="Digital Dashboard" class="w-full h-[350px] object-cover rounded-2xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-[#1a1a1a]">
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+      <div class="flex-1 md:pl-12">
+        <h4 class="text-primary font-bold tracking-widest text-sm mb-2 uppercase">Command The Night</h4>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">All-LED Illumination</h2>
+        <p class="text-muted text-lg leading-relaxed">The striking multi-element LED headlamp features a signature DRL ring that gives the Beast an unmistakable face. Paired with minimalist LED indicators and taillight, visibility is maximized without compromising the sleek design.</p>
+      </div>
+      <div class="flex-1 w-full">
+       <<img src="https://images.unsplash.com/photo-1609358905581-e5381612486e?auto=format&fit=crop&w=800&q=80" alt="LED Headlight" class="w-full h-[350px] object-cover rounded-2xl border border-white/10 shadow-[0_0_30px_rgba(0,0,0,0.5)] bg-[#1a1a1a]">
+      </div>
+    </div>
+
+  </section>
+
+  <section id="specs" class="bg-[#0a0a0a] border-t border-white/10 py-24">
+    <div class="max-w-[1000px] mx-auto px-4">
+      <h2 class="text-center text-4xl font-bold mb-12">Full Specifications</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+        
+        <div>
+          <h3 class="text-xl text-primary font-bold border-b border-primary/30 pb-2 mb-4 uppercase">Engine & Transmission</h3>
+          <ul class="flex flex-col gap-3">
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Type</span> <span class="font-semibold text-right">V-Twin, Liquid-Cooled, 8-Valve</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Displacement</span> <span class="font-semibold text-right">298 cc</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Max Power</span> <span class="font-semibold text-right">29.5 HP @ 8500 rpm</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Max Torque</span> <span class="font-semibold text-right">26.5 Nm @ 6500 rpm</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Fuel System</span> <span class="font-semibold text-right">Electronic Fuel Injection (EFI)</span></li>
+            <li class="flex justify-between pb-2"><span class="text-muted">Transmission</span> <span class="font-semibold text-right">6-Speed, Belt Drive</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl text-primary font-bold border-b border-primary/30 pb-2 mb-4 uppercase">Chassis & Suspension</h3>
+          <ul class="flex flex-col gap-3">
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Front Suspension</span> <span class="font-semibold text-right">Upside Down (USD) Telescopic Forks</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Rear Suspension</span> <span class="font-semibold text-right">Dual Shock Absorbers</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Front Brake</span> <span class="font-semibold text-right">300mm Disc (Dual-Channel ABS)</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Rear Brake</span> <span class="font-semibold text-right">240mm Disc (Dual-Channel ABS)</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Front Tyre</span> <span class="font-semibold text-right">110/90 - 16</span></li>
+            <li class="flex justify-between pb-2"><span class="text-muted">Rear Tyre</span> <span class="font-semibold text-right">150/80 - 15</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl text-primary font-bold border-b border-primary/30 pb-2 mb-4 uppercase">Dimensions & Weight</h3>
+          <ul class="flex flex-col gap-3">
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Seat Height</span> <span class="font-semibold text-right">690 mm (Low rider)</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Ground Clearance</span> <span class="font-semibold text-right">158 mm</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Wheelbase</span> <span class="font-semibold text-right">1420 mm</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Fuel Tank Capacity</span> <span class="font-semibold text-right">15 Litres</span></li>
+            <li class="flex justify-between pb-2"><span class="text-muted">Kerb Weight</span> <span class="font-semibold text-right">167 kg</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl text-primary font-bold border-b border-primary/30 pb-2 mb-4 uppercase">Electricals & Features</h3>
+          <ul class="flex flex-col gap-3">
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Headlight</span> <span class="font-semibold text-right">LED Projector with DRL</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Tail Light</span> <span class="font-semibold text-right">LED</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Indicators</span> <span class="font-semibold text-right">LED</span></li>
+            <li class="flex justify-between border-b border-white/10 pb-2"><span class="text-muted">Instrument Cluster</span> <span class="font-semibold text-right">Fully Digital LCD</span></li>
+            <li class="flex justify-between pb-2"><span class="text-muted">USB Charging</span> <span class="font-semibold text-right">Yes (Type-A)</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-[#777] py-8 text-sm bg-black border-t border-white/10">
+    <p>© 2025 VORTEX Bikes. All rights reserved.</p>
+  </footer>
+
+  <div class="auth-modal fixed top-0 left-0 w-full h-full bg-black/60 backdrop-blur-sm flex justify-center items-center z-[99999]" id="auth-modal">
+    <div class="bg-[#111]/95 p-12 py-12 rounded-2xl relative max-w-[330px] w-[90%] text-center animate-fadeUp">
+      <span class="absolute top-4 right-5 text-2xl text-white cursor-pointer" id="close-auth">&times;</span>
+      <div class="auth-form" id="login-form">
+        <h2 class="mb-6 text-2xl font-bold text-primary font-condensed">Login to VORTEX</h2>
+        <form>
+          <input type="email" placeholder="Email" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="password" placeholder="Password" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button type="submit" class="bg-primary text-[#111] border-none px-8 py-3 rounded-full font-bold cursor-pointer transition-colors duration-300 hover:bg-white w-[90%] mx-auto mt-2">Login</button>
+        </form>
+        <p class="mt-4 text-sm text-white">Don't have an account? <a href="#" id="show-signup" class="text-primary underline cursor-pointer">Sign up</a></p>
+      </div>
+      <div class="auth-form hidden" id="signup-form">
+        <h2 class="mb-6 text-2xl font-bold text-primary font-condensed">Create Account</h2>
+        <form>
+          <input type="text" placeholder="Full Name" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="email" placeholder="Email" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="password" placeholder="Password" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button type="submit" class="bg-primary text-[#111] border-none px-8 py-3 rounded-full font-bold cursor-pointer transition-colors duration-300 hover:bg-white w-[90%] mx-auto mt-2">Sign Up</button>
+        </form>
+        <p class="mt-4 text-sm text-white">Already have an account? <a href="#" id="show-login" class="text-primary underline cursor-pointer">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <title>VORTEX - Rider Dashboard</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: '#FF9F1C', dark: '#080808', muted: '#767268' },
+            fontFamily: { sans: ['Roboto', 'sans-serif'], condensed: ['Roboto Condensed', 'sans-serif'] },
+          }
+        }
+      }
+    </script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+      .nav__links { transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out; }
+      @media (max-width: 768px) {
+        .nav__links { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        .nav__links.open { transform: translateY(95%); opacity: 1; pointer-events: auto; }
+      }
+      .swiper { width: 100%; }
+      .swiper-slide { display: flex; justify-content: center; align-items: center; }
+    </style>
+  </head>
+  
+  <body class="bg-dark font-sans scroll-smooth text-white">
+
+    <nav class="fixed top-0 w-full h-auto md:h-20 z-[9999] backdrop-blur-md bg-black/40 flex flex-wrap md:flex-nowrap items-center justify-between py-4 px-8 md:px-[5%] border-b border-white/5">
+      <div class="flex items-center justify-between w-full md:w-auto">
+        <div class="font-semibold text-primary text-2xl leading-none font-condensed">
+          <a href="user.html">VORTEX</a>
+        </div>
+        <div class="text-white text-2xl cursor-pointer block md:hidden" id="menu-btn">
+          <i class="ri-menu-line"></i>
+        </div>
+      </div>
+      <ul class="nav__links absolute md:static bottom-[47px] md:bottom-auto left-0 w-full md:w-1/2 flex flex-col md:flex-row items-center justify-center md:justify-evenly gap-4 md:gap-12 py-8 md:py-0 bg-black md:bg-transparent -z-10 md:z-auto md:mr-[150px]" id="nav-links">
+        <li><a href="user.html" class="text-base text-white hover:text-primary transition-colors">HOME</a></li>
+        <li><a href="service.html" class="text-base text-white hover:text-primary transition-colors">SERVICE</a></li>
+        <li><a href="blog.html" class="text-base text-white hover:text-primary transition-colors">BLOG</a></li>
+        <li><a href="support.html" class="text-base text-white hover:text-primary transition-colors">SUPPORT</a></li>
+        
+        <li class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/10 group cursor-pointer relative">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-black font-black text-sm">UR</div>
+            <span class="text-sm font-bold uppercase tracking-widest hidden md:block">Rider</span>
+            <button onclick="logout()" class="ml-2 text-gray-500 hover:text-red-500 transition-colors"><i class="ri-logout-box-r-line"></i></button>
+        </li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="relative isolate overflow-hidden pt-36 pb-0 px-4 md:px-0 max-w-7xl mx-auto">
+        <div class="absolute top-0 right-0 text-[10rem] md:text-[20rem] font-semibold font-condensed leading-[12rem] md:leading-[25rem] bg-gradient-to-t from-[#1a1a1a] to-white bg-clip-text text-transparent opacity-10 -z-10 select-none">RIDER</div>
+        <h1 class="max-w-[475px] mb-4 text-3xl md:text-5xl font-bold font-condensed leading-tight text-white uppercase italic">Welcome back to the streets</h1>
+        <p class="max-w-full md:max-w-[300px] mb-4 text-base text-muted leading-relaxed">Aapka garage taiyar hai. Nayi rides aur purane records check karein.</p>
+        <div class="w-full md:w-[90%] md:translate-x-[100px] md:-translate-y-[120px]">
+          <img src="header-1.png" alt="header" class="block w-full h-auto drop-shadow-2xl" />
+        </div>
+      </div>
+    </header>
+
+    <section class="py-24 px-4 overflow-hidden">
+      <div class="max-w-[1600px] mx-auto">
+        <div class="mb-16 text-center">
+          <h2 class="text-2xl md:text-3xl font-semibold text-white uppercase">Your Personal Garage</h2>
+          <p class="text-base font-medium text-primary uppercase">Elite Selection</p>
+        </div>
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide px-4">
+              <div class="flex flex-col md:flex-row rounded-2xl border-2 border-white/10 overflow-hidden items-center bg-dark">
+                <div class="relative min-w-full md:min-w-[175px] h-full p-6 bg-primary text-dark text-center md:text-left">
+                  <p class="mb-4 text-2xl font-extrabold font-condensed">STRYKER</p>
+                  <a href="stryker-r6.html" class="font-bold flex items-center gap-2">Details <i class="ri-arrow-right-line"></i></a>
+                </div>
+                <img src="choose-1.jpeg" class="w-full md:w-[500px] h-[300px] object-cover" />
+              </div>
+            </div>
+            <div class="swiper-slide px-4">
+              <div class="flex flex-col md:flex-row rounded-2xl border-2 border-white/10 overflow-hidden items-center bg-dark">
+                <div class="relative min-w-full md:min-w-[175px] h-full p-6 bg-primary text-dark">
+                  <p class="mb-4 text-2xl font-extrabold font-condensed">VOYAGER</p>
+                  <a href="voyager-x5.html" class="font-bold flex items-center gap-2">Details <i class="ri-arrow-right-line"></i></a>
+                </div>
+                <img src="choose-2.jpeg" class="w-full md:w-[500px] h-[300px] object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-muted">
+        <p>© 2025 VORTEX Bikes // Logged in as Rider</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      // Navbar Toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const navLinks = document.getElementById("nav-links");
+      if(menuBtn) menuBtn.onclick = () => navLinks.classList.toggle("open");
+
+      // Swiper Setup (Same as index.html)
+      const swiper = new Swiper('.mySwiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        loop: true,
+        grabCursor: true,
+        keyboard: { enabled: true, onlyInViewport: true },
+        breakpoints: { 1024: { slidesPerView: 2, spaceBetween: 40 } }
+      });
+
+      // Logout function
+      function logout() {
+          localStorage.removeItem("isLoggedIn");
+          window.location.href = "index.html";
+      }
+    </script>
+
+    document.addEventListener("DOMContentLoaded", function() {
+    const authSection = document.getElementById("auth-section");
+  
+
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Ride - VORTEX</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        #map { height: 400px; border-radius: 2rem; background: #111; border: 1px solid rgba(255,159,28,0.2); }
+        .glass { background: rgba(17, 17, 17, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05); }
+        
+        /* 🖨️ DOWNLOAD/PRINT FIX */
+        @media print {
+            body { background: white !important; color: black !important; }
+            nav, #map, .no-print { display: none !important; }
+            .glass { 
+                position: absolute !important; top: 0; left: 0; width: 100%;
+                background: white !important; color: black !important;
+                border: 2px solid #000 !important; border-radius: 0 !important;
+                box-shadow: none !important; padding: 40px !important;
+            }
+            .text-primary, #res-bike { color: #FF9F1C !important; -webkit-print-color-adjust: exact; }
+            span, p, h3 { color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#080808] text-white font-sans p-4">
+
+    <nav class="max-w-[1200px] mx-auto p-6 flex justify-between items-center no-print">
+        <h2 class="text-primary font-black italic text-2xl">VORTEX</h2>
+        <a href="index.html" class="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-white">← Exit</a>
+    </nav>
+
+    <main class="max-w-[1100px] mx-auto mt-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            
+            <div id="map" class="no-print flex items-center justify-center text-gray-600 uppercase tracking-widest text-xs">
+               <div class="text-center"><i class="ri-map-pin-line text-4xl mb-2"></i><p>Map View Loading...</p></div>
+            </div>
+
+            <div id="receipt-print" class="glass p-10 rounded-[3rem] border border-white/10 shadow-2xl">
+                <div class="mb-8 border-b border-white/5 pb-6">
+                    <h3 class="text-primary font-black italic text-3xl uppercase">VORTEX PASS</h3>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] font-bold">Confirmed Test Ride Receipt</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex justify-between border-b border-white/5 pb-3">
+                        <span class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Rider</span>
+                        <span id="res-name" class="font-black text-sm uppercase">--</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-3">
+                        <span class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Contact</span>
+                        <span id="res-phone" class="font-black text-sm">--</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-3">
+                        <span class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Machine</span>
+                        <span id="res-bike" class="text-primary font-black italic text-sm">--</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-3">
+                        <span class="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Booking Date</span>
+                        <span id="res-date" class="font-black text-sm">--</span>
+                    </div>
+                    
+                    <div class="pt-4 space-y-4">
+                        <p class="text-[9px] text-gray-500 uppercase font-black">Route Info</p>
+                        <div class="flex gap-4">
+                            <i class="ri-map-pin-2-fill text-primary"></i>
+                            <div><p class="text-[8px] text-gray-400 uppercase">Pickup</p><p id="res-pickup" class="font-bold text-xs italic uppercase">--</p></div>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="ri-flag-fill text-primary"></i>
+                            <div><p class="text-[8px] text-gray-400 uppercase">Showroom</p><p id="res-dest" class="font-bold text-xs italic uppercase">--</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="window.print()" class="no-print w-full mt-10 bg-primary text-black font-black py-5 rounded-2xl uppercase tracking-[0.2em] text-[10px] hover:bg-white transition-all shadow-xl shadow-primary/20">
+                    Download Pass <i class="ri-download-2-line ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Load hote hi data bhardo
+        document.addEventListener('DOMContentLoaded', () => {
+            const name = localStorage.getItem('riderName');
+            const phone = localStorage.getItem('phone');
+            const bike = localStorage.getItem('machine');
+            const pickup = localStorage.getItem('pickup');
+            const dest = localStorage.getItem('destination');
+
+            // Agar data mil gaya toh update karo, varna default text dikhao
+            document.getElementById('res-name').innerText = name || "N/A";
+            document.getElementById('res-phone').innerText = phone || "N/A";
+            document.getElementById('res-bike').innerText = bike || "VORTEX BIKE";
+            document.getElementById('res-pickup').innerText = pickup || "Not Set";
+            document.getElementById('res-dest').innerText = dest || "VORTEX Hub";
+            
+            const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+            document.getElementById('res-date').innerText = today;
+            
+            // Console check ke liye (Taaki aap inspect karke dekh sako)
+            console.log("Loaded Data:", {name, phone, bike, pickup, dest});
+        });
+    </script>
+</body>
+</html>

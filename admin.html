@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VORTEX | Command Center</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#FF9F1C', dark: '#050505', card: '#0D0D0D' },
+          fontFamily: { condensed: ['Roboto Condensed', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap");
+    body { font-family: 'Roboto Condensed', sans-serif; background-color: #050505; color: white; overflow: hidden; }
+    
+    .glass-card { 
+      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover { border-color: rgba(255,159,28,0.3); transform: translateY(-5px); }
+
+    .sidebar-link { position: relative; transition: all 0.3s ease; cursor: pointer; }
+    .sidebar-link.active { color: #FF9F1C; background: rgba(255,159,28,0.05); }
+    .sidebar-link.active::before {
+      content: ''; position: absolute; left: 0; top: 20%; height: 60%; width: 4px;
+      background: #FF9F1C; border-radius: 0 4px 4px 0; box-shadow: 0 0 15px #FF9F1C;
+    }
+
+    .content-section { display: none; }
+    .content-section.active { display: block; animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+  <aside class="w-72 glass-card m-4 rounded-[2.5rem] flex flex-col h-[calc(100vh-2rem)] z-50">
+    <div class="p-10">
+      <div class="text-primary text-3xl font-black italic tracking-tighter">VORTEX</div>
+      <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] mt-1">Control Center</p>
+    </div>
+    
+    <nav class="flex-1 px-6 space-y-3" id="sidebar-nav">
+      <button data-target="dashboard" class="sidebar-link active w-full flex items-center gap-4 p-4 rounded-2xl text-gray-400 hover:text-white">
+        <i class="ri-dashboard-fill text-xl"></i> <span class="font-bold uppercase tracking-widest text-xs">Dashboard</span>
+      </button>
+      <button data-target="inventory" class="sidebar-link w-full flex items-center gap-4 p-4 rounded-2xl text-gray-400 hover:text-white">
+        <i class="ri-stack-fill text-xl"></i> <span class="font-bold uppercase tracking-widest text-xs">Inventory</span>
+      </button>
+      <button data-target="rides" class="sidebar-link w-full flex items-center gap-4 p-4 rounded-2xl text-gray-400 hover:text-white">
+        <i class="ri-steering-2-fill text-xl"></i> <span class="font-bold uppercase tracking-widest text-xs">Test Rides</span>
+      </button>
+      <button data-target="service" class="sidebar-link w-full flex items-center gap-4 p-4 rounded-2xl text-gray-400 hover:text-white">
+        <i class="ri-tools-fill text-xl"></i> <span class="font-bold uppercase tracking-widest text-xs">Service Logs</span>
+      </button>
+      <button data-target="subscribers" class="sidebar-link w-full flex items-center gap-4 p-4 rounded-2xl text-gray-400 hover:text-white">
+        <i class="ri-mail-send-fill text-xl"></i> <span class="font-bold uppercase tracking-widest text-xs">Subscribers</span>
+      </button>
+    </nav>
+
+    <div class="p-8">
+      <div class="flex items-center gap-4 p-4 bg-white/5 rounded-3xl border border-white/5">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-yellow-600 flex items-center justify-center font-black text-black">AD</div>
+        <div>
+          <p class="text-xs font-black uppercase italic">Admin</p>
+          <span class="flex items-center gap-1 text-[8px] text-green-500 font-bold uppercase"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Online</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 overflow-y-auto p-8 pt-12">
+    
+        <div id="dashboard" class="content-section active">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <h1 class="text-5xl font-black uppercase italic leading-none">System <span class="text-primary">Status</span></h1>
+          <p class="text-gray-500 mt-2 text-sm uppercase tracking-widest">Real-time performance analytics</p>
+        </div>
+        <div class="bg-card px-6 py-3 rounded-2xl border border-white/5 flex items-center gap-4">
+           <i class="ri-calendar-check-line text-primary"></i>
+           <span class="text-xs font-bold uppercase tracking-widest" id="current-date">May 12, 2026</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <div class="flex justify-between items-start mb-4">
+                <i class="ri-money-dollar-circle-line text-3xl text-primary"></i>
+                <span class="text-green-500 text-xs font-bold">+12.5%</span>
+            </div>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Revenue</p>
+            <h3 class="text-4xl font-black mt-1">$458k</h3>
+        </div>
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <div class="flex justify-between items-start mb-4">
+                <i class="ri-user-heart-line text-3xl text-primary"></i>
+                <span class="text-primary text-xs font-bold">Active</span>
+            </div>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Customers</p>
+            <h3 class="text-4xl font-black mt-1">1,280</h3>
+        </div>
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <div class="flex justify-between items-start mb-4">
+                <i class="ri-temp-hot-line text-3xl text-primary"></i>
+                <span class="text-orange-500 text-xs font-bold">Hot</span>
+            </div>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Leads</p>
+            <h3 class="text-4xl font-black mt-1">85</h3>
+        </div>
+        <div class="glass-card p-8 rounded-[2.5rem]">
+            <div class="flex justify-between items-start mb-4">
+                <i class="ri-shield-check-line text-3xl text-primary"></i>
+                <span class="text-blue-500 text-xs font-bold">Safe</span>
+            </div>
+            <p class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">Servers</p>
+            <h3 class="text-4xl font-black mt-1">99.9%</h3>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 glass-card rounded-[3rem] p-10">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-black uppercase italic">Recent Test Rides</h3>
+                <button class="text-primary text-xs font-bold uppercase border-b border-primary/20">View All</button>
+            </div>
+            <div class="space-y-6">
+                <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-dark rounded-xl flex items-center justify-center font-bold text-primary italic">R6</div>
+                        <div>
+                            <p class="font-bold text-sm">Rahul Sharma</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Stryker R6 - 2:00 PM</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-black text-green-500 bg-green-500/10 px-4 py-1 rounded-full uppercase">Confirmed</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-dark rounded-xl flex items-center justify-center font-bold text-primary italic">X5</div>
+                        <div>
+                            <p class="font-bold text-sm">Vikram Singh</p>
+                            <p class="text-[10px] text-gray-500 uppercase">Voyager X5 - 4:30 PM</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-black text-orange-500 bg-orange-500/10 px-4 py-1 rounded-full uppercase">Pending</span>
+                </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-[3rem] p-10">
+            <h3 class="text-xl font-black uppercase italic mb-8">Inventory Load</h3>
+            <div class="space-y-8">
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold uppercase mb-2"><span>Sport Bikes</span><span class="text-primary">85%</span></div>
+                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-primary w-[85%]"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold uppercase mb-2"><span>Cruisers</span><span class="text-primary">42%</span></div>
+                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-primary w-[42%]"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold uppercase mb-2"><span>Electric</span><span class="text-primary">12%</span></div>
+                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-primary w-[12%] shadow-[0_0_10px_#FF9F1C]"></div></div>
+                </div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div id="inventory" class="content-section">
+  <div class="flex flex-col md:flex-row justify-between items-start mb-10 gap-6">
+    <div class="flex-1">
+      <h1 class="text-5xl font-black uppercase italic leading-none">Fleet <span class="text-primary">Management</span></h1>
+      <div class="flex gap-6 mt-4">
+        <div class="text-center border-r border-white/10 pr-6"><p class="text-[10px] text-gray-500 uppercase font-bold">Total Bikes</p><p class="text-xl font-black">124</p></div>
+        <div class="text-center border-r border-white/10 pr-6"><p class="text-[10px] text-gray-500 uppercase font-bold">On Track</p><p class="text-xl font-black text-green-500">18</p></div>
+        <div class="text-center"><p class="text-[10px] text-gray-500 uppercase font-bold">Maintenance</p><p class="text-xl font-black text-red-500">05</p></div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+        <div class="relative"><i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i><input type="text" placeholder="Search VIN..." class="bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-xs w-48 focus:border-primary outline-none"></div>
+        <button class="bg-primary text-black px-6 py-3 rounded-xl font-black text-xs uppercase shadow-lg shadow-primary/20">+ Add Unit</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="glass-card p-4 rounded-[2.5rem] group border border-white/5 hover:border-primary/30 transition-all">
+        <div class="relative overflow-hidden rounded-[2rem] h-44 mb-4">
+            <img src="choose-1.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute top-3 left-3 bg-primary text-black text-[8px] font-black px-3 py-1 rounded-full">SUPER SPORT</div>
+        </div>
+        <div class="px-2">
+            <div class="flex justify-between items-start">
+                <h3 class="text-lg font-black uppercase italic">Stryker R6</h3>
+                <span class="text-[10px] font-bold text-green-500">AVAILABLE</span>
+            </div>
+            <p class="text-[10px] text-gray-500 mb-3">ID: VTX-009122</p>
+            <div class="flex justify-between items-center bg-white/5 p-3 rounded-2xl">
+                <span class="text-primary font-black text-xl">$12,500</span>
+                <div class="text-right"><p class="text-[8px] text-gray-500 uppercase">Mileage</p><p class="text-xs font-bold italic">1.2k KM</p></div>
+            </div>
+            <button class="w-full mt-4 bg-white/5 py-3 rounded-xl text-[10px] font-black uppercase hover:bg-white hover:text-black transition-all">Manage Unit</button>
+        </div>
+    </div>
+    <div class="glass-card p-4 rounded-[2.5rem] group border border-white/5 opacity-80">
+        <div class="relative overflow-hidden rounded-[2rem] h-44 mb-4"><img src="choose-2.jpeg" class="w-full h-full object-cover"></div>
+        <div class="px-2"><h3 class="text-lg font-black uppercase italic">Voyager X5</h3><p class="text-primary font-black text-xl mt-2">$15,200</p></div>
+    </div>
+    <div class="glass-card p-4 rounded-[2.5rem] group border border-white/5">
+        <div class="relative overflow-hidden rounded-[2rem] h-44 mb-4"><img src="choose-3.jpeg" class="w-full h-full object-cover"></div>
+        <div class="px-2"><h3 class="text-lg font-black uppercase italic">Rogue S3</h3><p class="text-primary font-black text-xl mt-2">$11,800</p></div>
+    </div>
+    <div class="glass-card p-4 rounded-[2.5rem] group border border-white/5">
+        <div class="relative overflow-hidden rounded-[2rem] h-44 mb-4"><img src="choose-4.jpeg" class="w-full h-full object-cover"></div>
+        <div class="px-2"><h3 class="text-lg font-black uppercase italic">Trailblazer V7</h3><p class="text-primary font-black text-xl mt-2">$18,900</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="rides" class="content-section">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-6">
+    <div>
+      <h1 class="text-5xl font-black uppercase italic leading-none">Ride <span class="text-primary">Control</span></h1>
+      <p class="text-gray-500 text-xs uppercase tracking-[0.3em] mt-2">Active slots: 24 Bookings today</p>
+    </div>
+    <div class="flex gap-3">
+        <div class="glass-card px-6 py-2 rounded-2xl border border-white/10 flex items-center gap-4">
+            <div class="text-center border-r border-white/10 pr-4"><p class="text-[8px] text-gray-500 uppercase font-bold">Waiting</p><p class="text-lg font-black text-orange-500">12</p></div>
+            <div class="text-center"><p class="text-[8px] text-gray-500 uppercase font-bold">Finished</p><p class="text-lg font-black text-green-500">08</p></div>
+        </div>
+    </div>
+  </div>
+
+  <div class="glass-card rounded-[3rem] overflow-hidden border border-white/5">
+    <div class="p-6 bg-white/[0.02] border-b border-white/5 flex justify-between items-center">
+        <div class="flex gap-4">
+            <button class="bg-primary text-black px-4 py-1.5 rounded-full text-[10px] font-black uppercase">All Rides</button>
+            <button class="text-gray-500 hover:text-white px-4 py-1.5 text-[10px] font-black uppercase">Pending</button>
+            <button class="text-gray-500 hover:text-white px-4 py-1.5 text-[10px] font-black uppercase">Completed</button>
+        </div>
+        <div class="relative"><i class="ri-search-2-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i><input type="text" placeholder="Search Rider..." class="bg-dark/50 border border-white/10 rounded-full pl-10 pr-4 py-2 text-xs focus:border-primary outline-none w-64"></div>
+    </div>
+
+    <table class="w-full text-left">
+      <thead class="bg-white/[0.01]">
+        <tr class="text-gray-500 text-[10px] tracking-[0.2em] uppercase border-b border-white/5">
+          <th class="p-8">Rider Profile</th>
+          <th class="p-8">Machine Details</th>
+          <th class="p-8">Scheduled Slot</th>
+          <th class="p-8">Documents</th>
+          <th class="p-8 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5">
+        <tr class="hover:bg-white/[0.02] transition-all">
+          <td class="p-8">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-yellow-700 flex items-center justify-center font-black text-black italic">RK</div>
+                <div><p class="font-black text-sm uppercase italic">Rahul Kumar</p><p class="text-[10px] text-gray-500 tracking-tighter">+91 99221-XXXXX</p></div>
+            </div>
+          </td>
+          <td class="p-8"><p class="font-bold text-sm text-primary uppercase italic">Stryker R6</p><p class="text-[10px] text-gray-500 uppercase">Sport // 600cc</p></td>
+          <td class="p-8"><p class="font-bold text-sm text-white">Today</p><p class="text-[10px] text-gray-500 uppercase tracking-widest">10:30 AM - 11:00 AM</p></td>
+          <td class="p-8"><span class="bg-green-500/10 text-green-500 text-[8px] font-black px-3 py-1 rounded-full uppercase border border-green-500/20">DL Verified</span></td>
+          <td class="p-8 text-right"><div class="flex justify-end gap-3"><button class="text-gray-500 hover:text-primary"><i class="ri-eye-line"></i></button><button class="text-gray-500 hover:text-green-500"><i class="ri-checkbox-circle-line"></i></button></div></td>
+        </tr>
+        </tbody>
+    </table>
+  </div>
+</div>
+<div id="service" class="content-section">
+  <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+    <div>
+      <h1 class="text-5xl font-black uppercase italic leading-none">Service <span class="text-primary">Vault</span></h1>
+      <p class="text-gray-500 text-xs uppercase tracking-[0.3em] mt-2">Active Bay: 15 Machines Under Repair</p>
+    </div>
+    <div class="flex gap-4">
+        <div class="glass-card px-6 py-3 rounded-2xl border border-white/10 text-center"><p class="text-[8px] text-gray-500 uppercase font-bold">Inventory Alerts</p><p class="text-xs font-black text-red-500 uppercase italic">3 Parts OOS</p></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+    <div class="glass-card p-8 rounded-[3rem] relative overflow-hidden group border border-white/5">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-all rotate-12"><i class="ri-settings-5-fill text-[10rem]"></i></div>
+        <div class="flex justify-between items-start mb-10 relative z-10">
+            <div>
+                <span class="bg-red-500/10 text-red-500 text-[8px] font-black px-4 py-1.5 rounded-full uppercase border border-red-500/20 animate-pulse">Urgent Repair</span>
+                <h3 class="text-2xl font-black uppercase italic mt-4">Engine Overhaul <span class="text-primary">#SRV-442</span></h3>
+            </div>
+            <div class="text-right">
+                <p class="text-gray-500 text-[10px] font-bold uppercase">Bay Number</p>
+                <p class="text-3xl font-black text-white italic">#04</p>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-6 mb-8 relative z-10 border-y border-white/5 py-6">
+            <div><p class="text-[8px] text-gray-500 uppercase font-bold mb-1">Machine</p><p class="text-xs font-bold uppercase italic">VORTEX R6</p></div>
+            <div><p class="text-[8px] text-gray-500 uppercase font-bold mb-1">Technician</p><p class="text-xs font-bold uppercase italic">Aman S.</p></div>
+            <div><p class="text-[8px] text-gray-500 uppercase font-bold mb-1">Est. Finish</p><p class="text-xs font-bold uppercase italic">04:00 PM</p></div>
+        </div>
+
+        <div class="mb-8 relative z-10">
+            <div class="flex justify-between text-[9px] font-black uppercase mb-2"><span>Live Progress</span><span class="text-primary">65%</span></div>
+            <div class="h-1.5 w-full bg-dark rounded-full overflow-hidden border border-white/5"><div class="h-full bg-primary w-[65%] shadow-[0_0_15px_#FF9F1C]"></div></div>
+        </div>
+
+        <div class="flex gap-4 relative z-10">
+            <button class="flex-1 bg-primary text-black py-4 rounded-2xl font-black uppercase tracking-widest text-[10px] hover:bg-white transition-all">Update Job Card</button>
+            <button class="w-14 h-14 bg-white/5 rounded-2xl text-gray-400 hover:text-white flex items-center justify-center transition-all"><i class="ri-printer-line text-xl"></i></button>
+        </div>
+    </div>
+    </div>
+</div>
+
+    <div id="subscribers" class="content-section">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <h1 class="text-5xl font-black uppercase italic leading-none">Email <span class="text-primary">Crew</span></h1>
+          <p class="text-gray-500 mt-2 text-sm uppercase tracking-widest">Manage your newsletter family</p>
+        </div>
+        <div id="sub-count" class="bg-primary/10 border border-primary/20 text-primary px-6 py-2 rounded-xl text-sm font-bold uppercase italic">
+          0 Members
+        </div>
+      </div>
+      
+      <div class="glass-card rounded-[3rem] overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-white/[0.01] border-b border-white/5">
+            <tr class="text-gray-500 text-[10px] tracking-widest uppercase">
+              <th class="p-8">Rider Email</th>
+              <th class="p-8">Joined Date</th>
+              <th class="p-8 text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="subscriberList" class="divide-y divide-white/5">
+            </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const navButtons = document.querySelectorAll('.sidebar-link');
+    const sections = document.querySelectorAll('.content-section');
+
+    // Section Switching Logic
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        
+        // UI Changes
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Show Content
+        sections.forEach(s => s.classList.remove('active'));
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) targetSection.classList.add('active');
+
+        // Special Case: Load Subscribers when tab is clicked
+        if(targetId === 'subscribers') {
+          loadSubscribers();
+        }
+      });
+    });
+
+    // Subscriber Loading Logic
+    function loadSubscribers() {
+      const list = document.getElementById('subscriberList');
+      const countEl = document.getElementById('sub-count');
+      const subscribers = JSON.parse(localStorage.getItem('vortexSubscribers')) || [];
+      
+      countEl.innerText = `${subscribers.length} Members`;
+
+      if(subscribers.length === 0) {
+        list.innerHTML = `<tr><td colspan="3" class="p-20 text-center text-gray-600 uppercase tracking-widest text-xs italic">No crew members yet...</td></tr>`;
+        return;
+      }
+
+      list.innerHTML = subscribers.map(sub => `
+        <tr class="hover:bg-white/[0.02] transition-all">
+          <td class="p-8 font-bold text-sm lowercase">${sub.email}</td>
+          <td class="p-8 text-[10px] text-gray-500 uppercase tracking-widest">${sub.date}</td>
+          <td class="p-8 text-right"><span class="bg-primary/10 text-primary text-[9px] font-black px-4 py-1.5 rounded-full uppercase italic">Subscribed</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // Set real time
+    document.getElementById('current-date').innerText = new Date().toLocaleDateString('en-US', { 
+        month: 'long', day: 'numeric', year: 'numeric' 
+    });
+
+    // Initial Load (Dashboard)
+    window.onload = () => {
+        // You can add more initial loading logic here if needed
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VORTEX Service - Precision Maintenance</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#FF9F1C', dark: '#050505', card: '#111111', tech: '#222222' },
+          fontFamily: { condensed: ['Roboto Condensed', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap");
+    body { font-family: 'Roboto Condensed', sans-serif; background-color: #050505; color: white; overflow-x: hidden; }
+    .glass-card { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .step-line { position: relative; }
+    .step-line::after { content: ''; position: absolute; left: 15px; top: 30px; bottom: 0; width: 2px; background: rgba(255, 159, 28, 0.2); }
+    input, select, textarea { background: #0a0a0a !important; border: 1px solid #222 !important; color: white !important; transition: 0.3s; }
+    input:focus { border-color: #FF9F1C !important; box-shadow: 0 0 10px rgba(255, 159, 28, 0.2); }
+  </style>
+</head>
+<body>
+
+  <nav class="fixed top-0 w-full z-[9999] backdrop-blur-md bg-black/80 py-4 px-[5%] border-b border-white/5 flex items-center justify-between">
+    <div class="text-primary text-2xl font-black tracking-tighter italic"><a href="index.html">VORTEX SERVICE</a></div>
+    <a href="index.html" class="text-xs font-bold tracking-[0.3em] text-gray-400 hover:text-primary transition-all">GARAGE EXIT →</a>
+  </nav>
+
+  <section class="min-h-screen pt-28 pb-20 px-[5%] max-w-[1300px] mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      
+      <div class="lg:col-span-5 space-y-10">
+        <div class="animate-fade">
+            <h1 class="text-5xl md:text-7xl font-black uppercase italic leading-none mb-6">Expert <br><span class="text-primary">Pit-Stop</span></h1>
+            <p class="text-gray-500 text-lg">Humaari team aapki machine ko ekdum showroom-ready banane ke liye baithi hai. Choose your package and relax.</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="glass-card p-6 rounded-2xl flex items-center gap-6 border-l-4 border-l-primary hover:bg-white/5 transition-all cursor-pointer group">
+                <div class="text-3xl text-primary"><i class="ri-tools-line"></i></div>
+                <div>
+                    <h4 class="font-bold text-xl uppercase italic">Quick Tune-up</h4>
+                    <p class="text-gray-500 text-sm">Oil change, chain lube, & brake check.</p>
+                </div>
+                <div class="ml-auto font-black text-xl">$49</div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl flex items-center gap-6 border-l-4 border-l-white/10 hover:border-l-primary hover:bg-white/5 transition-all cursor-pointer group">
+                <div class="text-3xl text-gray-400 group-hover:text-primary"><i class="ri-shield-flash-line"></i></div>
+                <div>
+                    <h4 class="font-bold text-xl uppercase italic">Performance Pro</h4>
+                    <p class="text-gray-500 text-sm">Full diagnostics, ECU tuning, & wash.</p>
+                </div>
+                <div class="ml-auto font-black text-xl">$129</div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl flex items-center gap-6 border-l-4 border-l-white/10 hover:border-l-primary hover:bg-white/5 transition-all cursor-pointer group">
+                <div class="text-3xl text-gray-400 group-hover:text-primary"><i class="ri-cpu-line"></i></div>
+                <div>
+                    <h4 class="font-bold text-xl uppercase italic">Track Ready</h4>
+                    <p class="text-gray-500 text-sm">Complete overhaul for racing spirit.</p>
+                </div>
+                <div class="ml-auto font-black text-xl">$299</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-primary/10 p-6 rounded-3xl border border-primary/20 text-center">
+                <p class="text-3xl font-black text-primary">24/7</p>
+                <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Support</p>
+            </div>
+            <div class="bg-primary/10 p-6 rounded-3xl border border-primary/20 text-center">
+                <p class="text-3xl font-black text-primary">Fast</p>
+                <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Delivery</p>
+            </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="glass-card p-8 md:p-12 rounded-[3rem] relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 text-[10rem] text-white/[0.02] -z-10 animate-spin-slow"><i class="ri-settings-5-fill"></i></div>
+
+            <h2 class="text-3xl font-black uppercase italic mb-10 tracking-tighter">Schedule Your Session</h2>
+            
+            <form class="space-y-6">
+                <div class="step-line pb-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-8 h-8 rounded-full bg-primary text-black flex items-center justify-center font-bold">1</span>
+                        <h4 class="font-bold uppercase tracking-widest text-sm">Machine Details</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <select class="w-full px-5 py-4 rounded-xl outline-none">
+                            <option>Select Bike Model</option>
+                            <option>Stryker R6</option>
+                            <option>Voyager X5</option>
+                            <option>Rogue S3</option>
+                            <option>Trailblazer V7</option>
+                        </select>
+                        <input type="text" placeholder="Registration Number (Optional)" class="w-full px-5 py-4 rounded-xl outline-none">
+                    </div>
+                </div>
+
+                <div class="step-line pb-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-8 h-8 rounded-full bg-primary text-black flex items-center justify-center font-bold">2</span>
+                        <h4 class="font-bold uppercase tracking-widest text-sm">Owner Information</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Your Name" class="w-full px-5 py-4 rounded-xl outline-none">
+                        <input type="tel" placeholder="Mobile Number" class="w-full px-5 py-4 rounded-xl outline-none">
+                    </div>
+                </div>
+
+                <div class="pb-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="w-8 h-8 rounded-full bg-primary text-black flex items-center justify-center font-bold">3</span>
+                        <h4 class="font-bold uppercase tracking-widest text-sm">Choose Slot</h4>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="date" class="w-full px-5 py-4 rounded-xl outline-none">
+                        <select class="w-full px-5 py-4 rounded-xl outline-none">
+                            <option>Morning (09:00 - 12:00)</option>
+                            <option>Afternoon (01:00 - 04:00)</option>
+                            <option>Evening (05:00 - 08:00)</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Describe any specific issues (e.g., Brake noise, Gear skip...)" class="w-full mt-4 px-5 py-4 rounded-xl h-32 outline-none resize-none"></textarea>
+                </div>
+
+                <button class="w-full bg-primary text-black font-black py-5 rounded-2xl uppercase tracking-[0.3em] hover:bg-white hover:scale-[1.02] transition-all shadow-[0_10px_40px_rgba(255,159,28,0.2)]">
+                    Confirm Service Slot
+                </button>
+            </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-gray-700 text-[10px] tracking-[0.8em] uppercase border-t border-white/5">
+    © 2025 VORTEX SERVICE // PRECISION IS OUR PASSION
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

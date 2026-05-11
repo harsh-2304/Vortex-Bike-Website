@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book a Test Ride - VORTEX</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#FF9F1C', dark: '#080808', card: '#111111' },
+          fontFamily: { condensed: ['Roboto Condensed', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap");
+    body { font-family: 'Roboto Condensed', sans-serif; background-color: #080808; color: white; }
+    .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    input, select { background: #111 !important; border: 1px solid #333 !important; color: white !important; }
+    input:focus, select:focus { border-color: #FF9F1C !important; outline: none; }
+    
+    /* Animation for Popup */
+    .animate-pop { animation: popIn 0.4s cubic-bezier(0.26, 0.53, 0.74, 1.48); }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <nav class="fixed top-0 w-full z-[9999] backdrop-blur-md bg-black/60 py-4 px-[5%] border-b border-white/10 flex items-center justify-between">
+    <div class="text-primary text-2xl font-black italic"><a href="index.html">VORTEX</a></div>
+    <a href="index.html" class="text-white hover:text-primary transition-all text-sm font-bold uppercase tracking-widest">← Back to Garage</a>
+  </nav>
+
+  <div id="success-popup" class="fixed inset-0 z-[10005] hidden items-center justify-center bg-black/90 backdrop-blur-xl transition-all p-4">
+    <div class="glass max-w-[450px] w-full p-10 rounded-[3rem] text-center border-primary/20 animate-pop">
+        <div class="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-6 text-primary text-4xl animate-bounce">
+            <i class="ri-checkbox-circle-fill"></i>
+        </div>
+        <h2 class="text-3xl font-black uppercase italic mb-2">Ride Confirmed!</h2>
+        <p class="text-gray-400 text-sm mb-8 tracking-widest uppercase italic">Aapka garage taiyar hai, Rider. Route track karein.</p>
+        
+        <button onclick="goToTracking()" class="w-full bg-primary text-black font-black py-4 rounded-2xl uppercase tracking-widest hover:bg-white transition-all shadow-lg shadow-primary/20">
+            Track Your Route <i class="ri-map-pin-user-fill ml-2"></i>
+        </button>
+    </div>
+  </div>
+
+  <section class="min-h-screen pt-28 pb-12 px-[5%] flex items-center justify-center">
+    <div class="max-w-[1100px] w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <div class="space-y-8">
+        <div>
+            <h1 class="text-6xl font-black uppercase italic leading-none mb-4">Feel The <br><span class="text-primary">Adrenaline</span></h1>
+            <p class="text-gray-400 text-lg max-w-md italic">Book your slot today and experience the raw power of VORTEX. Your journey starts here.</p>
+        </div>
+        
+        <div class="relative group hidden md:block">
+            <img src="choose-1.jpeg" alt="Test Ride" class="relative z-10 w-full rounded-3xl border border-white/5 shadow-2xl transition-transform duration-500 group-hover:scale-105">
+        </div>
+
+        <div class="flex gap-8">
+            <div>
+                <p class="text-primary font-bold text-2xl italic">100%</p>
+                <p class="text-gray-500 text-xs uppercase tracking-widest">Free Booking</p>
+            </div>
+            <div class="w-[1px] h-10 bg-white/10"></div>
+            <div>
+                <p class="text-primary font-bold text-2xl italic">Instant</p>
+                <p class="text-gray-500 text-xs uppercase tracking-widest">Confirmation</p>
+            </div>
+        </div>
+      </div>
+
+      <div class="glass p-8 md:p-12 rounded-[2.5rem] shadow-2xl relative">
+        <h2 class="text-3xl font-black uppercase mb-8 border-l-4 border-primary pl-4">Reservation</h2>
+        
+        <form id="testRideForm" class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" class="w-full px-5 py-4 rounded-xl" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="+91 98765 43210" class="w-full px-5 py-4 rounded-xl" required>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Select Machine</label>
+                <select id="machine" class="w-full px-5 py-4 rounded-xl cursor-pointer">
+                    <option>Stryker R6</option>
+                    <option>Voyager X5</option>
+                    <option>Rogue S3</option>
+                    <option>Trailblazer V7</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Pickup Address</label>
+                    <input type="text" id="pickup" placeholder="E.g. Delhi Cantt" class="w-full px-5 py-4 rounded-xl" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Showroom (Drop)</label>
+                    <input type="text" id="destination" placeholder="E.g. VORTEX South Hub" class="w-full px-5 py-4 rounded-xl" required>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Date</label>
+                    <input type="date" class="w-full px-5 py-4 rounded-xl" required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-bold">Slot</label>
+                    <select class="w-full px-5 py-4 rounded-xl">
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" class="w-full bg-primary text-black font-black py-5 rounded-2xl uppercase tracking-[0.2em] hover:bg-white hover:scale-[1.02] transition-all">
+                    Confirm Test Ride
+                </button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-gray-600 text-[10px] tracking-[0.5em] uppercase border-t border-white/5">
+    © 2026 VORTEX // RIDER PORTAL
+  </footer>
+
+  <script>
+    const rideForm = document.getElementById('testRideForm');
+    const successPopup = document.getElementById('success-popup');
+
+    rideForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+       
+    const rideForm = document.getElementById('testRideForm');
+    const successPopup = document.getElementById('success-popup');
+
+    rideForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 🛠️ DATA SAVING LOGIC (ID check karo)
+        localStorage.setItem('riderName', document.getElementById('name').value);
+        localStorage.setItem('phone', document.getElementById('phone').value);
+        localStorage.setItem('machine', document.getElementById('machine').value);
+        localStorage.setItem('pickup', document.getElementById('pickup').value);
+        localStorage.setItem('destination', document.getElementById('destination').value);
+        
+        // Popup show karo
+        successPopup.classList.remove('hidden');
+        successPopup.classList.add('flex');
+    });
+
+    function goToTracking() {
+        window.location.href = "ride-tracking.html";
+    }
+
+        
+        // Popup show karo
+        successPopup.classList.remove('hidden');
+        successPopup.classList.add('flex');
+    });
+
+    function goToTracking() {
+        // Naye page par bhejo jahan map hoga
+        window.location.href = "ride-tracking.html";
+    }
+  </script>
+
+</body>
+</html>

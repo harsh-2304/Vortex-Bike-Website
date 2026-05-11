@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VOYAGER X5 - VORTEX BEAST</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FF9F1C',
+            dark: '#111111',
+            muted: '#cccccc',
+            darker: '#050505',
+            card: '#161616'
+          },
+          fontFamily: {
+            condensed: ['Roboto Condensed', 'sans-serif'],
+          },
+          animation: {
+            fadeLeft: 'fadeLeft 0.8s ease forwards',
+            fadeRight: 'fadeRight 0.8s ease forwards',
+            fadeUp: 'fadeUp 0.6s ease forwards',
+          },
+          keyframes: {
+            fadeLeft: {
+              '0%': { transform: 'translateX(-50px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            fadeRight: {
+              '0%': { transform: 'translateX(50px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            fadeUp: {
+              '0%': { transform: 'translateY(40px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
+
+    .nav__links { transition: transform 0.5s ease-in-out, opacity 0.4s ease-in-out; }
+    @media (max-width: 768px) {
+      .nav__links { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+      .nav__links.open { transform: translateY(95%); opacity: 1; pointer-events: auto; }
+    }
+    @media (min-width: 769px) {
+      .nav__links.open { transform: translateY(100%); }
+    }
+    .auth-modal { opacity: 0; pointer-events: none; transition: 0.3s ease; }
+    .auth-modal.show { opacity: 1; pointer-events: auto; }
+    .auth-form.hidden { display: none; }
+  </style>
+</head>
+<body class="m-0 bg-darker font-condensed text-white scroll-smooth overflow-x-hidden">
+
+  <nav class="fixed top-0 w-full h-auto md:h-[50px] z-[9999] backdrop-blur-md bg-black/60 flex flex-wrap md:flex-nowrap items-center justify-between py-4 md:py-4 px-8 md:px-[5%] border-b border-white/10">
+    <div class="flex items-center justify-between w-full md:w-auto">
+      <div class="font-semibold text-[#f08800] text-2xl leading-none">
+        <a href="index.html">VORTEX</a>
+      </div>
+      <div class="text-white text-2xl cursor-pointer block md:hidden -mt-2" id="menu-btn">
+        <i class="ri-menu-line"></i>
+      </div>
+    </div>
+    <ul class="nav__links absolute md:static bottom-[32px] md:bottom-auto left-0 w-full md:w-1/2 flex flex-col md:flex-row items-center justify-center md:justify-evenly gap-4 md:gap-1 py-8 md:py-0 bg-black md:bg-transparent -z-10 md:z-auto md:mr-[200px]" id="nav-links">
+      <li class="my-2 md:my-0"><a href="index.html" class="text-base text-white hover:text-primary whitespace-nowrap transition-colors">HOME</a></li>
+      <li class="my-2 md:my-0"><a href="service.html" class="text-base text-white hover:text-primary whitespace-nowrap transition-colors">SERVICE</a></li>
+      <li class="my-2 md:my-0"><a href="blog.html" class="text-base text-white hover:text-primary whitespace-nowrap transition-colors">BLOG</a></li>
+      <li class="my-2 md:my-0"><a href="support.html" class="text-base text-white hover:text-primary whitespace-nowrap transition-colors">SUPPORT US</a></li>
+      <li class="my-2 md:my-0"><a href="contact.html" class="text-base text-white hover:text-primary whitespace-nowrap transition-colors">CONTACT</a></li>
+      <a href="auth.html" class="bg-primary text-black px-6 py-2 rounded-full font-black">LOGIN</a>
+    </ul>
+  </nav>
+
+  <header class="relative w-full min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+    <div class="absolute top-0 right-0 w-full md:w-[60%] h-full bg-gradient-to-bl from-card to-darker -z-10 transform skew-x-[-15deg] translate-x-32 hidden md:block"></div>
+    <div class="absolute top-1/4 right-5 text-[15rem] font-black text-white/5 select-none pointer-events-none -z-20">X5</div>
+
+    <div class="max-w-[1400px] w-full mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-12">
+      
+      <div class="flex-1 text-left z-10 animate-fadeLeft">
+        <div class="inline-block bg-primary/20 text-primary border border-primary/50 px-4 py-1 rounded-full text-sm font-bold tracking-widest mb-6 uppercase">
+          Off-Road Scrambler
+        </div>
+        <h1 class="text-6xl md:text-8xl font-black text-white mb-2 leading-none">VOYAGER</h1>
+        <h2 class="text-5xl md:text-7xl font-bold text-primary mb-6">X5</h2>
+        
+        <p class="text-3xl font-bold text-white mb-6">$12,899.00</p>
+        
+        <p class="text-muted text-lg max-w-lg mb-10 leading-relaxed border-l-4 border-primary pl-4">
+          Conquer the unknown. Built with a massive boxer engine and rugged knobby tires, the Voyager X5 is designed to tear through dirt trails and dominate the asphalt with equal ferocity.
+        </p>
+        
+        <div class="flex flex-wrap gap-4">
+          <button class="bg-primary text-black px-10 py-4 rounded-full font-bold hover:bg-white transition-all shadow-[0_0_20px_rgba(255,159,28,0.4)] text-lg">Build Your X5</button>
+          <a href="#specs" class="flex items-center gap-2 text-white hover:text-primary transition-colors px-6 py-4 font-bold text-lg"><i class="ri-arrow-down-line"></i> Tech Specs</a>
+        </div>
+      </div>
+
+      <div class="flex-1 w-full relative z-10 animate-fadeRight">
+        <img src="choose-2.jpeg" alt="Voyager X5" class="w-full object-cover rounded-[2rem] shadow-2xl border-4 border-white/5">
+      </div>
+
+    </div>
+  </header>
+
+  <section class="bg-card py-12 border-y border-white/10 relative z-20">
+    <div class="max-w-[1200px] mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
+      <div class="animate-fadeUp" style="animation-delay: 0.1s;">
+        <h3 class="text-4xl font-black text-primary mb-1">1170cc</h3>
+        <p class="text-muted font-bold tracking-widest text-sm">BOXER TWIN</p>
+      </div>
+      <div class="animate-fadeUp" style="animation-delay: 0.2s;">
+        <h3 class="text-4xl font-black text-primary mb-1">109 HP</h3>
+        <p class="text-muted font-bold tracking-widest text-sm">MAX POWER</p>
+      </div>
+      <div class="animate-fadeUp" style="animation-delay: 0.3s;">
+        <h3 class="text-4xl font-black text-primary mb-1">116 Nm</h3>
+        <p class="text-muted font-bold tracking-widest text-sm">MAX TORQUE</p>
+      </div>
+      <div class="animate-fadeUp" style="animation-delay: 0.4s;">
+        <h3 class="text-4xl font-black text-primary mb-1">220 kg</h3>
+        <p class="text-muted font-bold tracking-widest text-sm">KERB WEIGHT</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-[1200px] mx-auto py-24 px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-black uppercase tracking-wide">Built for the <span class="text-primary">Wild</span></h2>
+      <p class="text-muted mt-4 max-w-2xl mx-auto">Every component is meticulously crafted to withstand the harshest environments while delivering a premium riding experience.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <div class="bg-card rounded-3xl p-8 border border-white/5 hover:border-primary/50 transition-colors group">
+        <div class="overflow-hidden rounded-2xl mb-6">
+          <img src="https://images.unsplash.com/photo-1558981001-5864b3250a69?w=800&q=80" alt="Boxer Engine" class="w-full h-[250px] object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Legendary Boxer Engine</h3>
+        <p class="text-muted leading-relaxed">The iconic horizontally opposed twin-cylinder engine lowers the center of gravity for unmatched balance, while delivering raw, punchy torque across the rev range.</p>
+      </div>
+
+      <div class="bg-card rounded-3xl p-8 border border-white/5 hover:border-primary/50 transition-colors group md:translate-y-12">
+        <div class="overflow-hidden rounded-2xl mb-6">
+          <img src="https://images.unsplash.com/photo-1558980664-ce6960be307d?w=800&q=80" alt="Knobby Tires" class="w-full h-[250px] object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <h3 class="text-2xl font-bold mb-3">All-Terrain Dominance</h3>
+        <p class="text-muted leading-relaxed">Fitted with heavy-duty tubeless spoked wheels and deep-tread knobby tires, the X5 grips mud, gravel, and asphalt with absolute confidence.</p>
+      </div>
+
+      <div class="bg-card rounded-3xl p-8 border border-white/5 hover:border-primary/50 transition-colors group">
+        <div class="overflow-hidden rounded-2xl mb-6">
+          <img src="https://i.ytimg.com/vi/ULVPx0ytCY8/hqdefault.jpg" alt="Scrambler Design" class="w-full h-[250px] object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Heritage Craftsmanship</h3>
+        <p class="text-muted leading-relaxed">From the vintage military-green tank to the hand-stitched tan ribbed leather seat, the Voyager X5 drips with classic scrambler nostalgia.</p>
+      </div>
+
+      <div class="bg-card rounded-3xl p-8 border border-white/5 hover:border-primary/50 transition-colors group md:translate-y-12">
+        <div class="overflow-hidden rounded-2xl mb-6">
+          <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?w=800&q=80" alt="High Exhaust" class="w-full h-[250px] object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <h3 class="text-2xl font-bold mb-3">High-Mounted Dual Exhaust</h3>
+        <p class="text-muted leading-relaxed">The high-swept dual exhaust isn't just for looks. It provides crucial ground clearance for water crossings while belting out a deep, aggressive rumble.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="specs" class="bg-card py-24 mt-16 border-t border-white/10">
+    <div class="max-w-[1200px] mx-auto px-4">
+      <h2 class="text-center text-4xl md:text-5xl font-black mb-16 uppercase">Full <span class="text-primary">Specifications</span></h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="bg-darker p-6 rounded-2xl border border-white/5">
+          <div class="text-primary text-3xl mb-4"><i class="ri-settings-4-fill"></i></div>
+          <h3 class="text-xl font-bold mb-4 uppercase">Powertrain</h3>
+          <ul class="text-muted space-y-3 text-sm">
+            <li><strong class="text-white">Engine:</strong> Air/Oil-Cooled Boxer Twin</li>
+            <li><strong class="text-white">Displacement:</strong> 1170 cc</li>
+            <li><strong class="text-white">Power:</strong> 109 HP @ 7250 rpm</li>
+            <li><strong class="text-white">Torque:</strong> 116 Nm @ 6000 rpm</li>
+            <li><strong class="text-white">Transmission:</strong> 6-Speed Shaft Drive</li>
+          </ul>
+        </div>
+
+        <div class="bg-darker p-6 rounded-2xl border border-white/5">
+          <div class="text-primary text-3xl mb-4"><i class="ri-dashboard-3-fill"></i></div>
+          <h3 class="text-xl font-bold mb-4 uppercase">Chassis</h3>
+          <ul class="text-muted space-y-3 text-sm">
+            <li><strong class="text-white">Frame:</strong> Tubular Steel Space Frame</li>
+            <li><strong class="text-white">Front Susp:</strong> 43mm Telescopic Fork</li>
+            <li><strong class="text-white">Rear Susp:</strong> Cast Aluminum Single-Sided Swingarm</li>
+            <li><strong class="text-white">Travel:</strong> 125mm Front / 140mm Rear</li>
+          </ul>
+        </div>
+
+        <div class="bg-darker p-6 rounded-2xl border border-white/5">
+          <div class="text-primary text-3xl mb-4"><i class="ri-disc-fill"></i></div>
+          <h3 class="text-xl font-bold mb-4 uppercase">Wheels & Brakes</h3>
+          <ul class="text-muted space-y-3 text-sm">
+            <li><strong class="text-white">Front Brake:</strong> Dual 320mm Discs, 4-Piston</li>
+            <li><strong class="text-white">Rear Brake:</strong> Single 265mm Disc</li>
+            <li><strong class="text-white">Front Tire:</strong> 120/70 R19 Knobby</li>
+            <li><strong class="text-white">Rear Tire:</strong> 170/60 R17 Knobby</li>
+            <li><strong class="text-white">ABS:</strong> Off-Road Switchable ABS</li>
+          </ul>
+        </div>
+
+        <div class="bg-darker p-6 rounded-2xl border border-white/5">
+          <div class="text-primary text-3xl mb-4"><i class="ri-ruler-2-fill"></i></div>
+          <h3 class="text-xl font-bold mb-4 uppercase">Dimensions</h3>
+          <ul class="text-muted space-y-3 text-sm">
+            <li><strong class="text-white">Seat Height:</strong> 820 mm</li>
+            <li><strong class="text-white">Fuel Tank:</strong> 17 Liters</li>
+            <li><strong class="text-white">Wet Weight:</strong> 220 kg</li>
+            <li><strong class="text-white">Wheelbase:</strong> 1527 mm</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center text-[#777] py-8 text-sm bg-black border-t border-white/10">
+    <p>© 2025 VORTEX Bikes. All rights reserved.</p>
+  </footer>
+
+  <div class="auth-modal fixed top-0 left-0 w-full h-full bg-black/60 backdrop-blur-sm flex justify-center items-center z-[99999]" id="auth-modal">
+    <div class="bg-[#111]/95 p-12 py-12 rounded-2xl relative max-w-[330px] w-[90%] text-center animate-fadeUp">
+      <span class="absolute top-4 right-5 text-2xl text-white cursor-pointer" id="close-auth">&times;</span>
+      <div class="auth-form" id="login-form">
+        <h2 class="mb-6 text-2xl font-bold text-primary font-condensed">Login to VORTEX</h2>
+        <form>
+          <input type="email" placeholder="Email" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="password" placeholder="Password" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button type="submit" class="bg-primary text-[#111] border-none px-8 py-3 rounded-full font-bold cursor-pointer transition-colors duration-300 hover:bg-white w-[90%] mx-auto mt-2">Login</button>
+        </form>
+        <p class="mt-4 text-sm text-white">Don't have an account? <a href="#" id="show-signup" class="text-primary underline cursor-pointer">Sign up</a></p>
+      </div>
+      <div class="auth-form hidden" id="signup-form">
+        <h2 class="mb-6 text-2xl font-bold text-primary font-condensed">Create Account</h2>
+        <form>
+          <input type="text" placeholder="Full Name" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="email" placeholder="Email" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <input type="password" placeholder="Password" required class="w-[90%] mx-auto block mb-4 px-4 py-3 border-none rounded-full bg-[#222] text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button type="submit" class="bg-primary text-[#111] border-none px-8 py-3 rounded-full font-bold cursor-pointer transition-colors duration-300 hover:bg-white w-[90%] mx-auto mt-2">Sign Up</button>
+        </form>
+        <p class="mt-4 text-sm text-white">Already have an account? <a href="#" id="show-login" class="text-primary underline cursor-pointer">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+
+</body>
+</html>

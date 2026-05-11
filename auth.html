@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VORTEX | Authentication</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;900&display=swap");
+    body { 
+      font-family: 'Roboto Condensed', sans-serif; 
+      background: #050505; 
+      background-image: radial-gradient(circle at 20% 30%, rgba(255, 159, 28, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(255, 159, 28, 0.05) 0%, transparent 50%);
+      color: white; 
+      min-h-screen;
+    }
+    .glass { background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .auth-input { background: #111 !important; border: 1px solid #222 !important; transition: 0.3s; }
+    .auth-input:focus { border-color: #FF9F1C !important; box-shadow: 0 0 15px rgba(255, 159, 28, 0.2); outline: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+  <div class="max-w-[1000px] w-full grid grid-cols-1 lg:grid-cols-2 glass rounded-[3rem] overflow-hidden shadow-2xl">
+    
+    <div class="relative hidden lg:flex flex-col justify-center p-16 bg-[url('https://images.pexels.com/photos/2611690/pexels-photo-2611690.jpeg?auto=compress&cs=tinysrgb&w=800')] bg-cover bg-center">
+      <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+      <div class="relative z-10">
+        <h1 class="text-6xl font-black italic text-[#FF9F1C] mb-4">VORTEX</h1>
+        <p class="text-2xl font-bold uppercase tracking-widest leading-tight">Join the elite <br> league of riders.</p>
+        <div class="mt-12 space-y-4">
+            <p class="flex items-center gap-3 text-sm text-gray-300"><i class="ri-checkbox-circle-fill text-[#FF9F1C]"></i> Premium Inventory Access</p>
+            <p class="flex items-center gap-3 text-sm text-gray-400"><i class="ri-checkbox-circle-fill text-[#FF9F1C]"></i> Real-time Service Logs</p>
+            <p class="flex items-center gap-3 text-sm text-gray-500"><i class="ri-checkbox-circle-fill text-[#FF9F1C]"></i> Exclusive Track Events</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-8 md:p-16 flex flex-col justify-center relative">
+      
+      <div id="login-section">
+        <h2 class="text-4xl font-black uppercase italic mb-2">Welcome <span class="text-[#FF9F1C]">Back</span></h2>
+        <p class="text-gray-500 text-sm mb-10 tracking-widest uppercase">Select your role and ignite your session</p>
+
+        <form id="login-form" class="space-y-6">
+          <div>
+            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Role Selection</label>
+            <select id="role-select" class="w-full auth-input px-5 py-4 rounded-2xl cursor-pointer">
+                <option value="user">Login as User</option>
+                <option value="admin">Login as Admin</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Email Address</label>
+            <input type="email" required placeholder="rider@vortex.com" class="w-full auth-input px-5 py-4 rounded-2xl">
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Password</label>
+            <input type="password" required placeholder="••••••••" class="w-full auth-input px-5 py-4 rounded-2xl">
+          </div>
+          
+          <button type="submit" class="w-full bg-[#FF9F1C] text-black font-black py-5 rounded-2xl uppercase tracking-widest hover:bg-white hover:scale-[1.02] transition-all shadow-xl">
+            Ignite Engine
+          </button>
+        </form>
+        <p class="mt-8 text-center text-gray-500 text-sm">New to the garage? <button onclick="toggleAuth()" class="text-[#FF9F1C] font-bold hover:underline">Register Now</button></p>
+      </div>
+
+      <div id="signup-section" class="hidden">
+        <h2 class="text-4xl font-black uppercase italic mb-2">Join the <span class="text-[#FF9F1C]">Crew</span></h2>
+        <p class="text-gray-500 text-sm mb-10 tracking-widest uppercase">Start your journey with us today</p>
+
+        <form id="signup-form" class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">First Name</label>
+                <input type="text" required placeholder="Harsh" class="w-full auth-input px-5 py-4 rounded-2xl">
+              </div>
+              <div>
+                <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Last Name</label>
+                <input type="text" required placeholder="Gupta" class="w-full auth-input px-5 py-4 rounded-2xl">
+              </div>
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Email Address</label>
+            <input type="email" required placeholder="rider@vortex.com" class="w-full auth-input px-5 py-4 rounded-2xl">
+          </div>
+          <div>
+            <label class="text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2 block">Create Password</label>
+            <input type="password" required placeholder="••••••••" class="w-full auth-input px-5 py-4 rounded-2xl">
+          </div>
+          
+          <button type="submit" class="w-full bg-[#FF9F1C] text-black font-black py-5 rounded-2xl uppercase tracking-widest hover:bg-white hover:scale-[1.02] transition-all shadow-xl mt-4">
+            Join The League
+          </button>
+        </form>
+        <p class="mt-8 text-center text-gray-500 text-sm">Already a member? <button onclick="toggleAuth()" class="text-[#FF9F1C] font-bold hover:underline">Back to Login</button></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Toggle between Login and Signup
+    function toggleAuth() {
+        document.getElementById('login-section').classList.toggle('hidden');
+        document.getElementById('signup-section').classList.toggle('hidden');
+    }
+
+    // Handle Login and Role Based Redirect
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const role = document.getElementById('role-select').value;
+        
+        // Save login state in local storage
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("userRole", role);
+
+        if(role === 'admin') {
+            window.location.href = "admin.html";
+        } else {
+            window.location.href = "user.html";
+        }
+    });
+
+    // Handle Signup (Simple Redirect to User Dashboard)
+    document.getElementById('signup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("userRole", "user");
+        window.location.href = "user.html";
+    });
+    
+  </script>
+</body>
+</html>
